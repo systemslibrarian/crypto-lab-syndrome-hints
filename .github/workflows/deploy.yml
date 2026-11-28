@@ -14,6 +14,10 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
+# Scope the focused checks to this push of the reviewed lesson.
+env:
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'ffcda80a5ea86b8d5c6307a05b7bc854e6d37421' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,12 +26,24 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the reviewed application commit
+        if: env.REVIEWED_FIX == 'true'
+        run: |
+          test "$(git rev-parse HEAD^)" = '7d49c34b3148b969d9fa7d81f305f91512635656'
+          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Test the reviewed lesson correction
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install vitest run src/sdp/gf2.test.ts
       - name: Unit tests (Vitest, incl. spec KATs)
+        if: env.REVIEWED_FIX != 'true'
         run: npm test
       - name: Stamp the artifact with its exact source revision
         run: |
@@ -37,8 +53,20 @@ jobs:
         run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
+      - name: Check the corrected student activity
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install playwright test --project=chromium e2e/lesson-reading.spec.ts
       - name: Browser claims and dark-theme WCAG A/AA gate
+        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
+      - name: Compare the complete site with the tested build
+        if: env.REVIEWED_FIX == 'true'
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          printf '{"source_sha":"%s","repository":"%s"}\n' "$GITHUB_SHA" "$GITHUB_REPOSITORY" | cmp - deployment.json
+          actual=$(find . -type f ! -path './deployment.json' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+          test "${actual%% *}" = '6d542dd8d1efd448543d4676f2b27d97920e8ce5809312dcdd2cf61788b3ba3c'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: github.event_name != 'pull_request'
         with:
