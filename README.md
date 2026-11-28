@@ -134,8 +134,8 @@ gate at both desktop and phone widths.
   modeled leakage addresses this channel; other attacks and implementation
   assumptions require separate analysis.
 - **Over-trusting a single run.** One ISD run is a random draw around the expected
-  work; the demo averages several so the measured dot sits near the curve, and it
-  says so.
+  work. Each measured dot is the median of 15 runs. The model curve gives an
+  expected value, which can differ from the sample median.
 - **Confusing model with measurement.** The perfect-hint attack is executed; the
   work-factor curve and the approximate-hint discount are transparent **models**,
   labelled where shown.
@@ -151,7 +151,8 @@ attacks against code-based KEM implementations (leaking error locations and
 subblock weights — the channel this demo runs) motivate constant-time decoders,
 fault-detection, and masking. Hint-ISD quantifies
 how much a given amount of leakage is worth to an attacker — directly relevant to
-Classic McEliece and HQC as they move through standardisation.
+code-based systems. ISO/IEC standardized Classic McEliece in June 2026. NIST
+selected HQC for standardization in March 2025. [ISO/IEC amendment](https://www.iso.org/standard/86890.html) · [NIST selection](https://csrc.nist.gov/news/2025/hqc-announced-as-a-4th-round-selection).
 
 ## How to Run Locally
 
@@ -206,9 +207,9 @@ npm run test:a11y  # browser claims + axe-core WCAG gate, dark theme at two widt
 ## Performance
 
 The instance is an honestly-labelled toy at the **Gilbert–Varshamov bound**
-(`n = 64`, `k = 24`, `w = 11`) — the planted error is essentially the unique
-low-weight solution, so the work model is faithful, and it is sized so Prange
-visibly struggles where Stern does not. Both real solvers finish in a few
+(`n = 64`, `k = 24`, `w = 11`). The planted error is one solution. The syndrome and weight checks verify
+a candidate. Other low-weight solutions can exist. The work model assumes one
+solution. Both real solvers finish in a few
 milliseconds on a desktop browser. All computation is in the browser — no
 backend, no network calls.
 

@@ -20,9 +20,9 @@ import { SCHEMES, schemeContrast } from './sdp/schemes';
 
 // ---------------------------------------------------------------------------
 // The single interactive SDP instance the main panels attack. Sized at the
-// Gilbert–Varshamov bound (n=64, k=24, w=11): the planted weight-11 error is
-// essentially the UNIQUE low-weight solution, so the unique-solution work model
-// is honest and the measured medians land within ~1 bit of it. Prange visibly
+// Gilbert–Varshamov bound (n=64, k=24, w=11). The planted error provides a
+// solution. A successful syndrome and weight check alone cannot establish
+// uniqueness. The chart's work estimate assumes a single solution. Prange visibly
 // struggles (~2^8 information sets) where Stern's birthday search does not.
 // A genuine H·e = s instance over F_2, decoded live by both real solvers.
 // ---------------------------------------------------------------------------
@@ -181,9 +181,15 @@ function sectionIntro(): HTMLElement {
     el('p', { class: 'eyebrow' }, ['Start here']),
     el('h2', { id: 'intro-h' }, ['What is this, and why should you care?']),
     el('p', { class: 'lede' }, [
-      'Some of the post-quantum encryption the world is standardising — Classic McEliece, HQC — is safe only because one specific puzzle is hard to solve: given a secret pattern of errors scrambled into a short “syndrome,” find the errors. That puzzle is called ',
+      'Classic McEliece and HQC are code-based key-encapsulation mechanisms. This lab explores a related mathematical problem: given a parity-check matrix and a syndrome, find a low-weight vector that satisfies them. This is called ',
       el('strong', {}, ['syndrome decoding']),
-      ', and with no extra information the best known generic attack takes exponential time.',
+      '. The measurements here use small classroom matrices.',
+    ]),
+    el('p', { class: 'prose' }, [
+      'ISO/IEC standardized Classic McEliece in June 2026. NIST selected HQC for standardization in March 2025. ',
+      el('a', { href: 'https://www.iso.org/standard/86890.html' }, ['ISO/IEC amendment']),
+      ' · ',
+      el('a', { href: 'https://csrc.nist.gov/news/2025/hqc-announced-as-a-4th-round-selection' }, ['NIST selection notice']),
     ]),
     el('p', { class: 'prose' }, [
       'But attackers do not always start from zero. A glitched chip or a power-consumption trace can ',
@@ -207,7 +213,7 @@ function sectionPrimer(): HTMLElement {
   matrixRegion.append(renderMatrix(MAIN));
 
   // role="group": a plain div is role=generic, where `aria-label` is prohibited
-  // and silently discarded. These 48 toggles are one meaningful grouping, which
+  // and silently discarded. These position toggles are one meaningful grouping, which
   // is what `group` describes; the sibling row at the top of sectionAttack()
   // already carries the same role for the same reason.
   const bitRow = el('div', {
@@ -285,7 +291,7 @@ function sectionPrimer(): HTMLElement {
       el('code', {}, ['e']),
       ` of weight ${MAIN.w} with `,
       el('code', {}, ['H·e = s']),
-      '. Every syndrome bit is just the XOR (parity) of the error bits its row of H touches.',
+      '. The planted vector gives one solution. Others can satisfy the same syndrome and weight bound. Each syndrome bit is the parity of the positions in its row.',
     ]),
     el('h3', {}, ['H — the public rulebook']),
     matrixRegion,
@@ -295,7 +301,7 @@ function sectionPrimer(): HTMLElement {
       ' means that position feeds that parity check.',
     ]),
     el('details', { class: 'hand-decode' }, [
-      el('summary', {}, ['Try to decode it by hand (48 toggles)']),
+      el('summary', {}, [`Try to decode it by hand (${MAIN.n} toggles)`]),
       el('p', { class: 'prose' }, [
         'Flip positions to build a candidate ',
         el('code', {}, ['e']),
@@ -1063,7 +1069,7 @@ function sectionFaq(): HTMLElement {
     ],
     [
       'Why is the measured dot not exactly on the curve?',
-      ['The curve is the ', el('em', {}, ['expected']), ' work; a single ISD run is a random draw around it. The red dot averages several real runs, so it sits close — the scatter is the honest reality of a randomized search.'],
+      ['The curve is the ', el('em', {}, ['expected']), ` work. Each plotted dot shows the median of ${TRIALS} runs: sort the measured work and take the middle value. The median can differ from the expected work.`],
     ],
   ];
   return el('section', { class: 'card', 'aria-labelledby': 'faq-h' }, [
@@ -1122,10 +1128,10 @@ function renderMatrix(inst: Instance): HTMLElement {
   ]);
   table.append(cap);
   const head = el('tr', {}, [el('td', { class: 'collabel' }, [''])]);
-  for (let j = 0; j < inst.n; j++) head.append(el('td', { class: 'collabel' }, [String(j)]));
+  for (let j = 0; j < inst.n; j++) head.append(el('th', { class: 'collabel', scope: 'col' }, [String(j)]));
   table.append(head);
   for (let r = 0; r < inst.r; r++) {
-    const tr = el('tr', {}, [el('td', { class: 'rowlabel' }, [`r${r}`])]);
+    const tr = el('tr', {}, [el('th', { class: 'rowlabel', scope: 'row' }, [`r${r}`])]);
     for (let j = 0; j < inst.n; j++) {
       const one = inst.H[r][j] === 1;
       tr.append(el('td', { class: one ? 'one' : '' }, [one ? '1' : '·']));

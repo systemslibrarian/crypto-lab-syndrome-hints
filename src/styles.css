@@ -300,6 +300,7 @@ code,
   font-family: var(--mono);
   font-size: 0.72rem;
 }
+.matrix th,
 .matrix td {
   width: 1.15rem;
   height: 1.15rem;
