@@ -293,12 +293,15 @@ function sectionPrimer(): HTMLElement {
       el('code', {}, ['H·e = s']),
       '. The planted vector gives one solution. Others can satisfy the same syndrome and weight bound. Each syndrome bit is the parity of the positions in its row.',
     ]),
+    el('p', { class: 'prose' }, [
+      'This exercise supplies H directly. Scheme specifications define their own public-key encodings. For example, Classic McEliece publishes the non-identity part of a systematic parity-check matrix and keeps the decoding trapdoor private.',
+    ]),
     el('h3', {}, ['H — the public rulebook']),
     matrixRegion,
     el('p', { class: 'footnote' }, [
       'Each column is one code position; a shaded ',
       el('code', {}, ['1']),
-      ' means that position feeds that parity check.',
+      ' means that position feeds that parity check. A middle dot represents 0 and that position is skipped.',
     ]),
     el('details', { class: 'hand-decode' }, [
       el('summary', {}, [`Try to decode it by hand (${MAIN.n} toggles)`]),
@@ -1124,7 +1127,7 @@ main();
 function renderMatrix(inst: Instance): HTMLElement {
   const table = el('table', { class: 'matrix' });
   const cap = el('caption', { class: 'visually-hidden' }, [
-    `Parity-check matrix H with ${inst.r} rows and ${inst.n} columns over F2. A 1 means that column feeds that parity check.`,
+    `Parity-check matrix H with ${inst.r} rows and ${inst.n} columns over F2. A 1 means the column feeds that check. A middle dot represents 0.`,
   ]);
   table.append(cap);
   const head = el('tr', {}, [el('td', { class: 'collabel' }, [''])]);
@@ -1134,7 +1137,11 @@ function renderMatrix(inst: Instance): HTMLElement {
     const tr = el('tr', {}, [el('th', { class: 'rowlabel', scope: 'row' }, [`r${r}`])]);
     for (let j = 0; j < inst.n; j++) {
       const one = inst.H[r][j] === 1;
-      tr.append(el('td', { class: one ? 'one' : '' }, [one ? '1' : '·']));
+      const cells = one ? ['1'] : [
+        el('span', { 'aria-hidden': 'true' }, ['·']),
+        el('span', { class: 'visually-hidden' }, ['0']),
+      ];
+      tr.append(el('td', { class: one ? 'one' : '' }, cells));
     }
     table.append(tr);
   }

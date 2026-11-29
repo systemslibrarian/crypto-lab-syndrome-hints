@@ -6,6 +6,10 @@ test('the primer, matrix and chart describe the displayed instance', async ({ pa
   const columns = await matrix.getByRole('columnheader').count();
   expect(columns).toBe(64);
   await expect(matrix.getByRole('rowheader')).toHaveCount(40);
+  await expect(matrix.locator('caption')).toContainText('A middle dot represents 0.');
+  await expect(matrix.getByRole('cell', { name: '0', exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/This exercise supplies H directly/)).toBeVisible();
+  await expect(page.getByText(/A middle dot represents 0 and that position is skipped/)).toBeVisible();
   const activity = page.locator('details.hand-decode');
   await expect(activity.locator('summary')).toContainText(`${columns} toggles`);
   await activity.locator('summary').click();

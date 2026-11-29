@@ -11,9 +11,11 @@ collapses; the attack actually runs and verifies its answer.
 
 ## What It Is
 
-Code-based post-quantum schemes (**Classic McEliece**, **HQC**) rest on the
-**syndrome-decoding problem (SDP)**: given a public parity-check matrix `H` and a
-syndrome `s = H·e`, recover the low-weight error vector `e`. With no side
+In this generic **syndrome-decoding problem (SDP)**, the inputs are a public
+parity-check matrix `H` and a syndrome `s = H·e`. The goal is to recover a
+low-weight error vector `e`. Real code-based schemes define their own key
+encodings. Classic McEliece publishes the non-identity part of a systematic
+parity-check matrix and keeps the decoding trapdoor private. With no side
 information the best known generic attacks (the **ISD** family — Prange, Stern,
 MMT, BJMM) cost exponential time.
 

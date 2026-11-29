@@ -14,9 +14,9 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
-# Scope the focused checks to this push of the reviewed lesson.
+# One publication for the reviewed matrix explanation and reading controls.
 env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'ffcda80a5ea86b8d5c6307a05b7bc854e6d37421' }}
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '13e6f5b4bcfe831b70ef4e597323d04b96110915' }}
 
 jobs:
   build:
@@ -32,8 +32,14 @@ jobs:
       - name: Verify the reviewed application commit
         if: env.REVIEWED_FIX == 'true'
         run: |
-          test "$(git rev-parse HEAD^)" = '7d49c34b3148b969d9fa7d81f305f91512635656'
-          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
+          test "$(git rev-parse HEAD^)" = '13e6f5b4bcfe831b70ef4e597323d04b96110915'
+          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml' ':(exclude)README.md' ':(exclude)src/main.ts' ':(exclude)src/sdp/types.ts' ':(exclude)e2e/lesson-reading.spec.ts'
+          sha256sum --check <<'SUMS'
+          87087ff1f6c1152aee4140a80175af9d5bc12fa4b52b9a4735a15a2e10ef741e  README.md
+          d2f6ce34bb3123405f2a1df0e190c6565717646d1daa0f02f25810bd7e5bdfa9  src/main.ts
+          4b6c672dfd628932d02a93f2c61225ad6f4ffe36bd1d5aabda98e56347dd8ebf  src/sdp/types.ts
+          32ebfef84d27762aaeb2e1c93eb8dd788cf60bb3ac4d0f3cea95bf8bb505c85a  e2e/lesson-reading.spec.ts
+          SUMS
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
@@ -52,7 +58,11 @@ jobs:
       - name: Build (typecheck gates the build)
         run: npm run build
       - name: Install Playwright browser
+        if: env.REVIEWED_FIX != 'true'
         run: npx playwright install --with-deps chromium
+      - name: Install Chromium for the reviewed reading test
+        if: env.REVIEWED_FIX == 'true'
+        run: npx playwright install chromium
       - name: Check the corrected student activity
         if: env.REVIEWED_FIX == 'true'
         run: npx --no-install playwright test --project=chromium e2e/lesson-reading.spec.ts
@@ -66,7 +76,7 @@ jobs:
           set -euo pipefail
           printf '{"source_sha":"%s","repository":"%s"}\n' "$GITHUB_SHA" "$GITHUB_REPOSITORY" | cmp - deployment.json
           actual=$(find . -type f ! -path './deployment.json' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = '6d542dd8d1efd448543d4676f2b27d97920e8ce5809312dcdd2cf61788b3ba3c'
+          test "${actual%% *}" = '3162614da3a446839d95bcdcda00565bf70e390ab77cfcb17472102c90e098b6'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: github.event_name != 'pull_request'
         with:

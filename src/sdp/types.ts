@@ -10,7 +10,7 @@ export interface Instance {
   r: number;
   /** Planted error weight (the low-weight target the attacker must find). */
   w: number;
-  /** Parity-check matrix, r × n over GF(2). Public in every code-based scheme. */
+  /** Public input to this decoding instance: an r × n parity-check matrix over GF(2). */
   H: Mat;
   /** The (secret) planted error vector, length n, weight w. */
   e: Vec;
