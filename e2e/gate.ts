@@ -155,14 +155,43 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
     // wide table inside an `overflow-x: auto` wrapper has a huge bounding rect
     // but is clipped by its scroller and contributes nothing to the document's
     // scroll width — naming it sends you off fixing the wrong element.
-    const clipped = (el: Element): boolean => {
-      let n = el.parentElement;
+    const clipsFrom = (start: Element | null): boolean => {
+      let n = start;
       while (n && n !== doc) {
         const ox = getComputedStyle(n).overflowX;
         if (ox === 'auto' || ox === 'scroll' || ox === 'hidden' || ox === 'clip') return true;
         n = n.parentElement;
       }
       return false;
+    };
+    // An absolutely positioned box is clipped by its CONTAINING BLOCK, not by
+    // the nearest scroller — so the walk has to START at the containing block,
+    // not at the parent. This mattered: the matrix's `.visually-hidden` labels
+    // are `position: absolute`, the scroller around the matrix was `position:
+    // static`, and those 1px labels resolved against an ancestor OUTSIDE it,
+    // sat at the cell positions of a 1,138px table and pushed the document's
+    // scroll width to 1,176px. The old walk saw a scrolling ancestor, called
+    // them clipped, and reported "(none identified)" beside a page that really
+    // did scroll 796px sideways.
+    const establishesContainingBlock = (n: Element): boolean => {
+      const cs = getComputedStyle(n);
+      return (
+        cs.position !== 'static' ||
+        cs.transform !== 'none' ||
+        cs.filter !== 'none' ||
+        cs.perspective !== 'none' ||
+        cs.contain.includes('paint') ||
+        cs.contain.includes('layout') ||
+        cs.willChange.includes('transform')
+      );
+    };
+    const clipped = (el: Element): boolean => {
+      const pos = getComputedStyle(el).position;
+      if (pos === 'fixed') return false;
+      if (pos !== 'absolute') return clipsFrom(el.parentElement);
+      let cb: Element | null = el.parentElement;
+      while (cb && cb !== doc && !establishesContainingBlock(cb)) cb = cb.parentElement;
+      return clipsFrom(cb);
     };
 
     const widest = Array.from(document.querySelectorAll('body *'))

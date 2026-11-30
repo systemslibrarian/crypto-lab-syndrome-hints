@@ -288,7 +288,16 @@ code,
   grid-template-columns: 1fr;
   margin-top: 0.8rem;
 }
+/* `position: relative` is load-bearing, not decoration. The matrix's screen-
+   reader labels are `.visually-hidden`, i.e. `position: absolute`, and an
+   absolutely positioned box is clipped by its CONTAINING BLOCK, not by the
+   nearest scroller. With this region static, those 1px labels resolved against
+   an ancestor outside it, sat at the cell positions of a 1,138px-wide table,
+   and pushed the DOCUMENT's scroll width to 1,176px at a 380px viewport — the
+   page really scrolled 796px sideways into blank space (WCAG 1.4.10). Making
+   the region the containing block puts them back inside the scroller. */
 .matrix-region {
+  position: relative;
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: 8px;
