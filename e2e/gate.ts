@@ -437,11 +437,11 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await handDecode.getByRole('button', { name: /^Clear$/ }).click();
   await scan(page, `${theme} / hand-decode cleared`);
 
-  await handDecode.getByRole('button', { name: /reveal the true error/i }).click();
+  await handDecode.getByRole('button', { name: 'Load the planted example' }).click();
   await expect(handDecode.locator('.cmp-pass')).toBeVisible();
   await scan(page, `${theme} / hand-decode matching the syndrome`);
 
-  await handDecode.getByRole('button', { name: /hide the true error/i }).click();
+  await handDecode.getByRole('button', { name: 'Hide example highlights' }).click();
   await handDecode.locator('summary').click();
   await expect(handDecode).not.toHaveAttribute('open', '');
 

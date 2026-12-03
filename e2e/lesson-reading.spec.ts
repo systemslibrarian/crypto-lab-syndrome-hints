@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 test('the primer, matrix and chart describe the displayed instance', async ({ page }) => {
   await page.goto('.');
@@ -20,3 +21,42 @@ test('the primer, matrix and chart describe the displayed instance', async ({ pa
   await expect(page.getByRole('link', { name: 'NIST selection notice' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'ISO/IEC amendment' })).toBeVisible();
 });
+
+for (const width of [1280, 380]) {
+  test(`matrix primer retains keyboard focus and checks candidate parity at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('.');
+    const activity = page.locator('details.hand-decode');
+    await activity.locator('summary').press('Enter');
+    const bits = activity.locator('button.bit');
+    const status = activity.getByRole('status');
+    const rows = await page.locator('table.matrix tr').evaluateAll((entries) =>
+      entries.slice(1).map((row) => Array.from(row.querySelectorAll('td'), (cell) => Number(cell.classList.contains('one')))),
+    );
+    await expect(status).toContainText(`H·e = ${'0'.repeat(rows.length)}`);
+    await bits.nth(0).press('Space');
+    await expect(bits.nth(0)).toBeFocused();
+    await expect(bits.nth(0)).toHaveAttribute('aria-pressed', 'true');
+    await expect(status).toContainText(`H·e = ${rows.map((row) => row[0]).join('')}`);
+    await page.keyboard.press('Tab');
+    await expect(bits.nth(1)).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(status).toContainText(`H·e = ${rows.map((row) => (row[0] + row[1]) % 2).join('')}`);
+
+    await activity.getByRole('button', { name: 'Load the planted example' }).press('Enter');
+    await expect(status).toContainText('a valid solution');
+    const pressed = await activity.locator('button.bit[aria-pressed=true]').count();
+    await expect(activity.locator('button.bit.support')).toHaveCount(pressed);
+    await activity.getByRole('button', { name: 'Hide example highlights' }).press('Enter');
+    await expect(activity.locator('button.bit.support')).toHaveCount(0);
+    await expect(activity.locator('button.bit[aria-pressed=true]')).toHaveCount(pressed);
+    await activity.getByRole('button', { name: 'Clear', exact: true }).press('Enter');
+    await expect(status).toContainText(`H·e = ${'0'.repeat(rows.length)}`);
+    await expect(status).not.toContainText('a valid solution');
+    const { violations } = await new AxeBuilder({ page })
+      .include('details.hand-decode')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(violations).toEqual([]);
+  });
+}

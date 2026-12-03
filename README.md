@@ -93,7 +93,10 @@ This demo makes that concrete:
    as dots (and an accessible data table of every value).
 3. **Inspect the instance** — the real `H` (`40×64`) and syndrome `s` you just
    attacked; an optional hand-decode exercise lets you flip a candidate `e` and
-   watch `H·e` get compared, bit for bit, against `s`.
+   watch `H·e` get compared, bit for bit, against `s`. A valid candidate must
+   match `s` and meet the weight bound. Loading the planted example fills the
+   toggles with one valid solution. Hiding the highlights keeps the current
+   candidate.
 4. **Approximate hints (model)** — the soft-decision recasting of a noisy
    Hamming-weight leak, with a noise slider and the information-gain formula.
 5. **McEliece vs HQC** — the error-weight *mechanism* on two toys: a lower-weight

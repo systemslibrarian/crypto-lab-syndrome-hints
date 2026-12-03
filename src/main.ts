@@ -223,44 +223,49 @@ function sectionPrimer(): HTMLElement {
   });
   const cmp = el('p', { class: 'readout-line', role: 'status', 'aria-live': 'polite' });
 
+  const bits = Array.from(candidate, (_, i) => {
+    const value = document.createTextNode('0');
+    const button = el('button', { type: 'button', class: 'bit' }, [
+      el('span', { class: 'idx' }, [String(i)]), value,
+    ]);
+    button.addEventListener('click', () => {
+      candidate[i] = candidate[i] ? 0 : 1;
+      refresh();
+    });
+    bitRow.append(button);
+    return { button, value };
+  });
+
   function refresh() {
-    clear(bitRow);
-    for (let i = 0; i < MAIN.n; i++) {
-      const set = candidate[i] === 1;
+    bits.forEach(({ button, value }, i) => {
+      const bit = candidate[i];
       const isSupport = reveal && MAIN.e[i] === 1;
-      const b = el(
-        'button',
-        {
-          type: 'button',
-          class: `bit${set ? ' set' : ''}${isSupport ? ' support' : ''}`,
-          'aria-pressed': String(set),
-          // The cell shows its index and then its bit, so the name opens with
-          // exactly that pair: axe 4.14 compares the accessible name against
-          // what a SIGHTED user sees (label-content-name-mismatch, WCAG 2.5.3
-          // Label in Name), and "Position 0, currently 1" does not contain the
-          // "01" the cell renders.
-          'aria-label': `${i}${set ? '1' : '0'}: position ${i}, currently ${set ? '1' : '0'}${isSupport ? ', part of the true error' : ''}`,
-        },
-        [el('span', { class: 'idx' }, [String(i)]), set ? '1' : '0'],
+      value.data = String(bit);
+      button.classList.toggle('set', bit === 1);
+      button.classList.toggle('support', isSupport);
+      button.setAttribute('aria-pressed', String(bit === 1));
+      // Keep the visible index and bit together in the accessible name.
+      button.setAttribute(
+        'aria-label',
+        `${i}${bit}: position ${i}, currently ${bit}${isSupport ? ', set in the planted example' : ''}`,
       );
-      b.addEventListener('click', () => {
-        candidate[i] = candidate[i] ? 0 : 1;
-        refresh();
-      });
-      bitRow.append(b);
-    }
+    });
     const he = matVec(MAIN.H, candidate);
     const match = he.every((x, i) => x === MAIN.s[i]);
     const wt = weight(candidate);
+    const valid = match && wt <= MAIN.w;
+    const verdict = valid
+      ? `✓ match — weight ${wt} ≤ ${MAIN.w}, a valid solution`
+      : match
+        ? `✗ syndrome matches, but weight ${wt} exceeds ${MAIN.w}`
+        : '✗ no match — keep trying';
     clear(cmp);
     cmp.append(
       el('span', { class: 'mono' }, [`H·e = ${bitstring(he)}`]),
       document.createTextNode('   vs   '),
       el('span', { class: 'mono' }, [`s = ${bitstring(MAIN.s)}`]),
       document.createTextNode('   '),
-      match
-        ? el('span', { class: 'cmp-pass' }, [`✓ match — weight ${wt}${wt <= MAIN.w ? ' ≤ ' + MAIN.w + ', a valid solution' : ', but too heavy'}`])
-        : el('span', { class: 'cmp-fail' }, ['✗ no match — keep trying']),
+      el('span', { class: valid ? 'cmp-pass' : 'cmp-fail' }, [verdict]),
     );
   }
 
@@ -269,10 +274,10 @@ function sectionPrimer(): HTMLElement {
     candidate.fill(0);
     refresh();
   });
-  const revealBtn = el('button', { type: 'button', class: 'preset' }, ['Reveal the true error']);
+  const revealBtn = el('button', { type: 'button', class: 'preset' }, ['Load the planted example']);
   revealBtn.addEventListener('click', () => {
     reveal = !reveal;
-    revealBtn.textContent = reveal ? 'Hide the true error' : 'Reveal the true error';
+    revealBtn.textContent = reveal ? 'Hide example highlights' : 'Load the planted example';
     if (reveal) candidate.set(MAIN.e);
     refresh();
   });
@@ -312,7 +317,7 @@ function sectionPrimer(): HTMLElement {
         el('code', {}, ['H·e']),
         ' and compares it, bit for bit, against ',
         el('code', {}, ['s']),
-        `. Finding the weight-${MAIN.w} match by guessing is exactly the hard search the attacker faces — go ahead and feel how hard it is.`,
+        `. A valid candidate must match the syndrome and have weight at most ${MAIN.w}. Loading the planted example fills the toggles with one solution. Hiding its highlights leaves your current candidate in place.`,
       ]),
       bitRow,
       el('div', { class: 'btn-row' }, [clearBtn, revealBtn]),
