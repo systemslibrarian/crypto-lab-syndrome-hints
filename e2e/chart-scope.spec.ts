@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('the last unrevealed coordinate is distinct from fully revealed support', async ({ page }) => {
+  await page.goto('.');
+  const slider = page.locator('#hint-slider');
+  const max = Number(await slider.getAttribute('max'));
+  expect(max).toBe(11);
+  const meter = page.locator('[aria-labelledby=attack-h] .meter-badge').first();
+  const status = page.locator('#work-chart-desc');
+  await slider.fill(String(max - 1));
+  await expect(page.locator('#hint-slider-2')).toHaveValue(String(max - 1));
+  await expect(meter).toContainText('SUPPORT PARTLY REVEALED');
+  await expect(status).toContainText('1 support coordinate remains unknown');
+  await slider.fill(String(max));
+  await expect(meter).toContainText('SUPPORT FULLY REVEALED');
+  await expect(status).toContainText('same modelled work');
+  await expect(status).toContainText('No support coordinates remain unknown');
+});
+
+test('the noisy-weight slider reports an information bound with explicit assumptions', async ({ page }) => {
+  await page.goto('.');
+  const noise = page.locator('#noise-slider');
+  const reading = page.locator('#noise-out');
+  await noise.fill('0');
+  await expect(reading).toContainText('upper bound of about 2.8 bits');
+  await noise.fill('10');
+  await expect(reading).toContainText('upper bound of about 1.8 bits');
+  await expect(reading).toContainText('1.0 bits of remaining uncertainty');
+  await expect(page.locator('[aria-labelledby=approx-h]')).toContainText('The bound does not predict decoding work');
+  const { violations } = await new AxeBuilder({page}).include('[aria-labelledby=approx-h]').include('[aria-labelledby=curve-h]').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});

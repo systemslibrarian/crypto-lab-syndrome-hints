@@ -87,8 +87,8 @@ This demo makes that concrete:
    **comparative results table** records the median work with a p10–p90 spread,
    the median permutations, and the `H·e = s` verification for every run.
 2. **Watch it collapse** — the headline chart: **two real work-factor curves**
-   (Prange and Stern) versus hint count. The vertical gap is the algorithm
-   advantage; sliding right is the hint axis. Both fall to the polynomial floor
+   (Prange and Stern) versus hint count. The vertical gap compares the
+   work estimates at the same number of hints; sliding right is the hint axis. Both fall to the polynomial floor
    once the support is known, with the **measured medians** of your runs overlaid
    as dots (and an accessible data table of every value).
 3. **Inspect the instance** — the real `H` (`40×64`) and syndrome `s` you just
@@ -98,7 +98,9 @@ This demo makes that concrete:
    toggles with one valid solution. Hiding the highlights keeps the current
    candidate.
 4. **Approximate hints (model)** — the soft-decision recasting of a noisy
-   Hamming-weight leak, with a noise slider and the information-gain formula.
+   Hamming-weight leak. The slider gives an information upper bound using
+   assumed remaining uncertainty and up to seven equally likely weights. It
+   does not measure decoding work.
 5. **McEliece vs HQC** — the error-weight *mechanism* on two toys: a lower-weight
    error reaches polynomial time after fewer informative support hints, and the
    code length does not enter this bound. Illustrative, not a scaled model of

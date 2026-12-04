@@ -50,7 +50,7 @@ test('Run both adds one row per algorithm; Reset clears them', async ({ page }) 
   await expect(page.locator('#run-body')).toContainText('No runs yet');
 });
 
-test('full support leakage drives the BROKEN / polynomial state', async ({ page }) => {
+test('full support leakage distinguishes the zero-residual state', async ({ page }) => {
   const max = (await page.locator('#hint-slider').getAttribute('max')) ?? '11';
   await setSlider(page, '#hint-slider', max);
   await expect(page.locator('.meter-badge.state-broken').first()).toBeVisible();

@@ -148,7 +148,6 @@ interface WorkPoint {
   w: number;
   prangeBits: number;
   sternBits: number;
-  polynomial: boolean;
 }
 
 /** Both algorithms' modelled work-factor curves as support hints are revealed. */
@@ -164,7 +163,6 @@ function workCurves(): WorkPoint[] {
       w,
       prangeBits: prangeWorkBits(inp),
       sternBits: sternWorkBits(inp),
-      polynomial: searchExponentBits(inp) <= 0.5,
     });
   }
   return pts;
@@ -564,21 +562,21 @@ function sectionAttack(): HTMLElement {
     // Meter — colour tracks security integrity (icon + text + colour, never colour alone).
     clear(meter);
     let cls: string, icon: string, label: string, note: string;
-    if (cur.polynomial) {
+    if (cur.w === 0) {
       cls = 'state-broken';
       icon = '⛔';
-      label = 'BROKEN — polynomial time';
-      note = 'The support is fully known; the residual search is trivial for either algorithm. Security has collapsed.';
+      label = 'SUPPORT FULLY REVEALED';
+      note = 'Every nonzero position in this classroom example has been revealed. No unknown support remains to search.';
     } else if (s.hints > 0) {
       cls = 'state-draining';
       icon = '⚠️';
-      label = 'DRAINING';
-      note = 'Each hint removes a support coordinate; both algorithms’ work factors are falling.';
+      label = 'SUPPORT PARTLY REVEALED';
+      note = 'Some nonzero positions remain unknown. Compare the modelled work at the current settings.';
     } else {
       cls = 'state-hard';
       icon = '🛡️';
-      label = 'HARD — exponential';
-      note = 'No hints yet; the attacker faces the full exponential search.';
+      label = 'NO SUPPORT HINTS';
+      note = 'The display shows the starting work estimate for this classroom instance.';
     }
     meter.append(
       el('span', { class: `meter-badge ${cls}` }, [icon, label]),
@@ -683,7 +681,7 @@ function sectionAttack(): HTMLElement {
 function sectionCurve(): HTMLElement {
   const chartHost = el('figure', { class: 'chart-wrap', role: 'group', 'aria-label': 'Work-factor curves' });
   const chartCap = el('figcaption', { class: 'chart-cap', id: 'work-chart-cap' }, [
-    'Total attack work (log₂ of the elementary-operation ledger) versus perfect hints leaked, for both real algorithms. The upper line is Prange, the lower line is Stern — the vertical gap between them is the algorithm advantage, and both fall toward the polynomial floor (dashed) as hints add up. Dots are the median of the real runs you launched; the vertical line marks the current hint count. The same numbers are in the data table below.',
+    'Modelled total work (log₂ elementary operations) versus the number of revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. Dots show the measured median of each completed batch, and the vertical line marks the current hint count. The table shows the same values.',
   ]);
   const chartDesc = el('p', { class: 'visually-hidden', id: 'work-chart-desc', role: 'status', 'aria-live': 'polite' });
   const dataBody = el('tbody');
@@ -721,7 +719,7 @@ function sectionCurve(): HTMLElement {
     chartHost.append(
       drawChart({
         xMax: MAIN.w,
-        yMax: points[0].prangeBits,
+        yMax: Math.max(...points.flatMap((p) => [p.prangeBits, p.sternBits]), ...markers.map((m) => m.y)),
         xLabel: 'perfect hints leaked →',
         series: [prange, stern],
         hlines: [{ y: floor, cls: 'poly-floor' }],
@@ -733,10 +731,16 @@ function sectionCurve(): HTMLElement {
     );
     renderDataTable(points);
     const cur = points[s.hints];
+    const prangeShown = Number(cur.prangeBits.toFixed(1));
+    const sternShown = Number(cur.sternBits.toFixed(1));
+    const comparison = prangeShown === sternShown
+      ? 'The algorithms have the same modelled work at the displayed precision.'
+      : `${prangeShown < sternShown ? 'Prange' : 'Stern'} has the lower modelled work here.`;
+    const support = cur.w === 0
+      ? 'No support coordinates remain unknown.'
+      : cur.w === 1 ? '1 support coordinate remains unknown.' : `${cur.w} support coordinates remain unknown.`;
     chartDesc.textContent =
-      `At ${s.hints} of ${MAIN.w} hints, modelled total work is ${fmtBits(cur.prangeBits)} for Prange and ` +
-      `${fmtBits(cur.sternBits)} for Stern — Stern is ${fmtBits(cur.prangeBits - cur.sternBits)} cheaper. ` +
-      (cur.polynomial ? 'The search has collapsed to polynomial time for both.' : 'Selected algorithm: ' + ALGO_LABEL[s.algo] + '.');
+      `At ${s.hints} of ${MAIN.w} hints, modelled total work is ${fmtBits(cur.prangeBits)} for Prange and ${fmtBits(cur.sternBits)} for Stern. ${comparison} ${support}`;
   }
   subscribe(update);
 
@@ -774,11 +778,11 @@ function sectionCurve(): HTMLElement {
       el('strong', {}, ['vertical gap']),
       ' between the two lines is the ',
       el('strong', {}, ['algorithm axis']),
-      ' — Stern’s birthday search is genuinely cheaper than Prange on the same instance. Sliding right is the ',
+      ' — compare the two work estimates at the same hint count. Sliding right is the ',
       el('strong', {}, ['hint axis']),
       ' — leakage helps ',
       el('em', {}, ['both']),
-      ' algorithms, and the gap narrows as the problem gets easy. The dots are the ',
+      ' algorithms here. The dots are the ',
       el('strong', {}, ['measured medians']),
       ' of the real runs you launch above; run each algorithm at a few hint counts to plot them.',
     ]),
@@ -834,11 +838,9 @@ function sectionApprox(): HTMLElement {
     const gain = approxGainBits(blockSize, noiseBits);
     clear(out);
     out.append(
-      document.createTextNode(`A noisy weight meter over a ${blockSize}-coordinate block carries at most `),
-      el('span', { class: 'mono' }, [fmtBits(Math.log2(blockSize + 1))]),
-      document.createTextNode(`. With ${noiseBits.toFixed(1)} bits of noise it still shaves `),
+      document.createTextNode(`With ${noiseBits.toFixed(1)} bits of remaining uncertainty, this ${blockSize}-coordinate model gives an upper bound of about `),
       el('strong', {}, [fmtBits(gain)]),
-      document.createTextNode(' off the search exponent — a softer discount than an exact location leak, applied per hint.'),
+      document.createTextNode(' of information about the block weight.'),
     );
   }
   noise.addEventListener('input', refresh);
@@ -855,20 +857,12 @@ function sectionApprox(): HTMLElement {
       ': instead of a yes/no, each coordinate gets a probability, and the attacker guesses the likely-zero positions first.',
     ]),
     el('div', { class: 'control' }, [
-      el('label', { for: 'noise-slider' }, ['Measurement noise (bits of uncertainty left by the meter)']),
+      el('label', { for: 'noise-slider' }, ['Assumed uncertainty about the weight after the reading (bits)']),
       noise,
       el('p', { id: 'noise-out' }, [out]),
     ]),
     el('p', { class: 'footnote' }, [
-      'Unlike the perfect-hint panel above — which ',
-      el('em', {}, ['runs']),
-      ' the real decoder — this discount is ',
-      el('strong', {}, ['modelled']),
-      ', not executed: the exact information a meter yields depends on the acquisition hardware. The formula is ',
-      el('code', {}, ['log2(blockSize+1) − noiseBits']),
-      ', in ',
-      el('code', {}, ['src/sdp/workfactor.ts']),
-      '.',
+      'A six-coordinate block has seven possible weights. Equal probabilities maximize that entropy at log₂(7). Subtract the assumed remaining uncertainty to get this information bound. Actual weight probabilities depend on the source and can give less information. The bound does not predict decoding work or tell you how information combines across readings.',
     ]),
   ]);
 }

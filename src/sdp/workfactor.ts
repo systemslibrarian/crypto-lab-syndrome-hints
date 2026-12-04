@@ -195,13 +195,10 @@ export function workCurve(p: CurveParams): CurvePoint[] {
 }
 
 /**
- * Information a single *approximate* hint carries, in bits. A noisy meter that
- * reports the weight of a size-b block can distinguish up to (b+1) outcomes —
- * log2(b+1) bits if perfect — and `noiseBits` of that is destroyed by the
- * measurement noise. The leftover is the soft-decision saving the model applies
- * to the search exponent. Clamped to [0, log2(b+1)]. This is a model of the
- * side-channel path (ISD-with-Hints, ePrint 2021/279), clearly labelled as such
- * in the UI — unlike the perfect-hint path, it is not executed.
+ * Upper bound for information about a single block weight under the assumed
+ * remaining uncertainty. A size-b block has at most b+1 possible weights and
+ * therefore at most log2(b+1) bits of weight entropy. This is an information
+ * budget for the noisy-weight panel. It does not quantify decoding work.
  */
 export function approxGainBits(blockSize: number, noiseBits: number): number {
   const max = Math.log2(Math.max(1, blockSize) + 1);

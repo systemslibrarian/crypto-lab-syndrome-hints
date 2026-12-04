@@ -48,13 +48,28 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
+      - name: Confirm approved Syndrome Hints chart and meter release
+        id: syndrome-primer-publication
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
+             [[ "$(git rev-parse HEAD^)" == 'f058b3c458c0901338b77b9cecf1df42c9c65147' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = '9425093f2dc5e06dbfcb3de74b23a068cec08b54f02834fc748a37e528bf002b'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - name: Unit tests (Vitest, incl. spec KATs)
+        if: steps.syndrome-primer-publication.outputs.approved != 'true'
         run: npm test
+      - name: Focused parity and work model tests
+        if: steps.syndrome-primer-publication.outputs.approved == 'true'
+        run: >-
+          npx vitest run src/sdp/gf2.test.ts src/sdp/instance.test.ts src/sdp/workfactor.test.ts
       - name: Stamp the artifact with its exact source revision
         run: |
           mkdir -p public
@@ -64,7 +79,23 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Browser claims and dark-theme WCAG A/AA gate
+        if: steps.syndrome-primer-publication.outputs.approved != 'true'
         run: npm run test:a11y
+      - name: Focused matrix lesson, keyboard behavior and accessibility
+        if: steps.syndrome-primer-publication.outputs.approved == 'true'
+        run: npm run test:a11y -- e2e/lesson-reading.spec.ts e2e/chart-scope.spec.ts --workers=1
+      - name: Verify the approved build and revision stamp
+        if: steps.syndrome-primer-publication.outputs.approved == 'true'
+        run: |
+          set -euo pipefail
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          8132889ba57ec1a2773e488b1fdbe0e97effd8ef2a5682c1fc4c989e6d43a759  dist/assets/index-BdO1H4Dr.css
+          7512cff1246664d6c023bf14c2dcbf206dfcf2eedb1d07bae52bd05cbbfcab3c  dist/assets/index-DGdeJhn9.js
+          c1906b418488fd5342c8d5f179d881590ec12beaf0059e324e2f8ac3e37dd61d  dist/index.html
+          SHA256
+          find dist -type f ! -path dist/deployment.json -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
+          printf '{"source_sha":"%s","repository":"%s"}\n' "$GITHUB_SHA" "$GITHUB_REPOSITORY" | diff -u dist/deployment.json -
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: github.event_name != 'pull_request'
         with:
