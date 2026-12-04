@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Syndrome Hints runs a real information-set-decoding attack on an F_2 syndrome-decoding instance and slides its work factor from exponential toward polynomial as side-channel hints accumulate (Hint-ISD, IACR ePrint 2026/341)."
+      content="Syndrome Hints compares modeled and measured decoding work on a toy binary instance as the nonzero error positions are revealed."
     />
     <meta name="color-scheme" content="dark light" />
 
@@ -14,14 +14,14 @@
     <meta property="og:title" content="Syndrome Hints — crypto-lab" />
     <meta
       property="og:description"
-      content="Watch a real ISD attack on an F_2 syndrome-decoding instance slide from exponential toward polynomial time as leaked hints accumulate — the Hint-ISD result, in your browser."
+      content="Compare modeled and measured decoding work on a toy binary instance as the nonzero error positions are revealed."
     />
     <meta property="og:url" content="https://systemslibrarian.github.io/crypto-lab-syndrome-hints/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Syndrome Hints — crypto-lab" />
     <meta
       name="twitter:description"
-      content="Watch a real ISD attack on an F_2 syndrome-decoding instance slide from exponential toward polynomial time as leaked hints accumulate — the Hint-ISD result, in your browser."
+      content="Compare modeled and measured decoding work on a toy binary instance as the nonzero error positions are revealed."
     />
 
     <!-- Theme bootstrap: must run before any paint. Dark is the default when
@@ -168,20 +168,18 @@
           <h1 class="cl-hero-title">Syndrome Hints</h1>
           <p class="cl-hero-sub">Hint-ISD · IACR ePrint 2026/341</p>
           <p class="cl-hero-desc">
-            Runs a real information-set-decoding attack on an F₂ syndrome-decoding
-            instance and slides its work factor from exponential toward polynomial
-            as leaked "hints" accumulate — you add the hints and watch the curve
-            collapse.
+            Reveal nonzero error positions in a small binary syndrome-decoding
+            example. Compare the model's predicted work with the classroom solver's
+            measured work.
           </p>
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
           <p class="cl-hero-why-text">
-            Code-based schemes like Classic McEliece and HQC bet their security on
-            syndrome decoding being hard. A side channel that leaks coordinates of
-            the secret error can turn that hard problem soft — and the whole budget
-            is the error weight itself: reveal about w coordinates and the search
-            collapses to polynomial time, whatever the code length.
+            Every hint in the main slider reveals a nonzero error position. If a
+            weight-w error has all w nonzero positions revealed, its support is
+            fully known. Reading w arbitrary coordinates may leave nonzero
+            positions unknown.
           </p>
         </aside>
       </header>

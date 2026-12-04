@@ -36,9 +36,9 @@ ISD-only models on a toy instance, not an overall security verdict for Classic
 McEliece or HQC.
 
 The **Hint-ISD** result (D'Achille, Esser, Kraus, ePrint 2026/341) asks what
-happens when the secret error partially leaks — through a **fault** or a **side
-channel**. Each leaked hint turns the problem into **soft-decision decoding**, and
-the work factor slides smoothly from exponential toward polynomial.
+happens when information about the error leaks. The main slider reveals exact nonzero
+coordinates in a classroom example. Noisy block-weight readings instead supply
+uncertain information. The separate information panel models those readings.
 
 ### Which hint channel this demo implements
 
@@ -55,8 +55,8 @@ The third row is a genuinely different channel from the first: syndrome
 components are not error positions, and this demo neither leaks nor models them.
 
 > **Scope note (Adapted).** The slider leaks the *informative* (support)
-> coordinates, so the "≈ w hints to polynomial" bound is this leakage model's
-> best case rather than a verbatim restatement of Hint-ISD's general result.
+> coordinates. Exactly w such hints reveal the entire support of a weight-w error.
+> Reading w arbitrary coordinates can leave support positions unknown.
 > Treat that bound and the McEliece-vs-HQC panel as illustrations of the
 > *mechanism*, not reproductions of the paper's quantitative results.
 

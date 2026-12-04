@@ -192,7 +192,7 @@ function sectionIntro(): HTMLElement {
     el('p', { class: 'prose' }, [
       'But attackers do not always start from zero. A glitched chip or a power-consumption trace can ',
       el('strong', {}, ['leak a hint']),
-      ' — one true coordinate of the secret, or a noisy guess at how many errors sit in a region. This demo lets you feed the real attacker those hints, one at a time, and watch its workload fall off a cliff: from exponential (a wall) toward polynomial (instant). Everything you attack below is real F₂ linear algebra — no faked math.',
+      '. The main solver uses exact hints about nonzero error positions. A separate panel models the information in a noisy reading of a block’s weight.',
     ]),
   ]);
 }
@@ -1049,7 +1049,7 @@ function sectionFaq(): HTMLElement {
     ],
     [
       'Is the attack real or a simulation?',
-      ['The perfect-hint path is real for both algorithms: ', el('code', {}, ['src/sdp/isd.ts']), ' (Prange) and ', el('code', {}, ['src/sdp/stern.ts']), ' (Stern) actually decode the F₂ instance and every result is verified against H·e = s. The approximate-hint discount is a labelled model. The large per-scheme numbers are quoted facts on real parameters; only the toy instances run in-browser.'],
+      ['The perfect-hint path is real for both algorithms: ', el('code', {}, ['src/sdp/isd.ts']), ' (Prange) and ', el('code', {}, ['src/sdp/stern.ts']), ' (Stern) actually decode the F₂ instance and every result is verified against H·e = s. The separate noisy-weight panel models an information bound; the solver does not use those readings. The large per-scheme numbers are quoted facts on real parameters; only the toy instances run in-browser.'],
     ],
     [
       'Is Stern really different from Prange, or a relabelled loop?',
@@ -1094,7 +1094,7 @@ function sectionGaps(): HTMLElement {
     el('ul', { class: 'prose' }, [
       el('li', {}, ['Not production crypto — a teaching demo. It runs no real McEliece/HQC key recovery (browser-infeasible); it attacks small but genuine F₂ instances.']),
       el('li', {}, [el('span', { class: 'tag tag-real' }, ['Real']), ' The instances, the syndromes, and both perfect-hint ISD attacks — Prange and Stern — are executed and verified (H·e = s). Only these two algorithms are implemented.']),
-      el('li', {}, [el('span', { class: 'tag tag-model' }, ['Model']), ' The work-factor curves (Prange and Stern expectations) and the approximate-hint discount: transparent formulas, labelled where shown. MMT and BJMM are named as further refinements but are NOT implemented.']),
+      el('li', {}, [el('span', { class: 'tag tag-model' }, ['Model']), ' The work-factor curves (Prange and Stern expectations) and the noisy-weight information bound: transparent formulas, labelled where shown. MMT and BJMM are named as further refinements but are NOT implemented.']),
       el('li', {}, [el('span', { class: 'tag tag-model' }, ['Adapted']), ' A perfect hint here is a direct error-coordinate reveal — the “known error locations” hint of ISD-with-Hints (ePrint 2021/279). It is NOT the Cayrel et al. fault channel, which leaks syndrome entries over the integers; that one is cited, not implemented. The slider leaks the informative (support) coordinates, so the “≈ w hints to polynomial” bound is this leakage model’s best case, not a verbatim restatement of Hint-ISD’s general result.']),
       el('li', {}, ['Both algorithms recover the error vector e. Neither produces a decryption forgery or a full key recovery, and the demo does not model the physical acquisition that produces hints.']),
     ]),

@@ -3,6 +3,10 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('the last unrevealed coordinate is distinct from fully revealed support', async ({ page }) => {
   await page.goto('.');
+  const why = page.getByRole('complementary', { name: 'Why it matters' });
+  await expect(why).toContainText('Every hint in the main slider reveals a nonzero error position');
+  await expect(why).toContainText('Reading w arbitrary coordinates may leave nonzero positions unknown');
+  await expect(page.locator('[aria-labelledby=intro-h]')).toContainText('A separate panel models the information in a noisy reading');
   const slider = page.locator('#hint-slider');
   const max = Number(await slider.getAttribute('max'));
   expect(max).toBe(11);
