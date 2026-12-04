@@ -53,23 +53,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Match the reviewed lesson release
-        id: lesson-scope
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-             [[ "$(git rev-parse HEAD^)" == 'da1b8f7a0fbbccf41ae6235cba25c84efe063b9e' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = '194121aed03c9ac094cc230e57bada968f33409bb3a83348809735a9c2548d25'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Unit tests (Vitest, incl. spec KATs)
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm test
-      - name: Check parity arithmetic and the fixed Hamming instances
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: npx --no-install vitest run src/sdp/gf2.test.ts src/sdp/instance.test.ts
       - name: Stamp the artifact with its exact source revision
         run: |
           mkdir -p public
@@ -79,21 +64,7 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Browser claims and dark-theme WCAG A/AA gate
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npm run test:a11y
-      - name: Verify lesson text, hand-decoding, accessibility, and production bytes
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          npx --no-install playwright test --workers=2 e2e/lesson-reading.spec.ts e2e/chart-scope.spec.ts
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          8132889ba57ec1a2773e488b1fdbe0e97effd8ef2a5682c1fc4c989e6d43a759  dist/assets/index-BdO1H4Dr.css
-          1f44952310ea5e879f12456db911de476a78ce59bf4fe1920a1e1a733c31891b  dist/assets/index-pswfGtOi.js
-          766d4adc1ea43951449d77cb1189e8669a918fcf51f1aad90afcb7a1296dcc71  dist/index.html
-          SHA256
-          find dist -type f ! -path dist/deployment.json -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
-          node -e 'const p=require("./dist/deployment.json"); if(p.source_sha!==process.env.GITHUB_SHA || p.repository!==process.env.GITHUB_REPOSITORY) process.exit(1)'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: github.event_name != 'pull_request'
         with:
