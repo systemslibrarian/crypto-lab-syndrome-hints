@@ -681,7 +681,7 @@ function sectionAttack(): HTMLElement {
 function sectionCurve(): HTMLElement {
   const chartHost = el('figure', { class: 'chart-wrap', role: 'group', 'aria-label': 'Work-factor curves' });
   const chartCap = el('figcaption', { class: 'chart-cap', id: 'work-chart-cap' }, [
-    'Modelled total work (log₂ elementary operations) versus the number of revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. Dots show the measured median of each completed batch, and the vertical line marks the current hint count. The table shows the same values.',
+    'Modelled total work (log₂ elementary operations) versus the number of revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. The model assumes a single target solution. A candidate that matches the syndrome and weight bound can differ from the planted error. Dots show the median work counted in a completed batch, and the vertical line marks the current hint count. The table shows the same values.',
   ]);
   const chartDesc = el('p', { class: 'visually-hidden', id: 'work-chart-desc', role: 'status', 'aria-live': 'polite' });
   const dataBody = el('tbody');
@@ -1067,7 +1067,7 @@ function sectionFaq(): HTMLElement {
     ],
     [
       'Does recovering e mean I can forge a ciphertext?',
-      ['No — and the demo says so throughout. Solving the syndrome instance recovers the ', el('strong', {}, ['error vector e']), '. Turning that into a full key or decryption forgery is a separate step this demo does not perform.'],
+      ['No — and the demo says so throughout. Solving the syndrome instance recovers the ', el('strong', {}, ['error vector e']), '. A candidate can satisfy the syndrome and weight bound even when it differs from the planted error. Turning a candidate into a full key or decryption forgery is outside this exercise.'],
     ],
     [
       'Why is the measured dot not exactly on the curve?',

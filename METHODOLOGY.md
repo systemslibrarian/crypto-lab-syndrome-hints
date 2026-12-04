@@ -79,13 +79,19 @@ stern_bits(n,r,w)  = min over (p,ℓ) of  iters(p,ℓ) + log₂(r² + |X| + |Y| 
 
 ## Instance sizing (Gilbert–Varshamov bound)
 
-The main instance is `n=64, k=24, w=11`. It sits near the GV bound, so the planted
-weight-11 error is essentially the **unique** low-weight solution. This matters:
-away from the GV bound a coset has many low-weight solutions and ISD finds one far
-faster than the unique-solution model predicts, which would make the curves
-overstate the real work. At the GV bound the model is honest — the calibration
-test confirms median measured work is within ~2 bits (Prange) of the model, with
-Stern's model a mild conservative over-estimate.
+The main instance is `n=64, k=24, w=11`. The planted error is one solution.
+These parameters are near the Gilbert–Varshamov scale, which does not guarantee
+that a particular syndrome has a unique low-weight solution. In the idealized
+model with independent, uniform binary rows of `H`, a distinct candidate
+matches the planted syndrome with probability `2^-40`. Summing over all
+weight-at-most-11 candidates other than the planted error gives about 0.84
+expected other matches. That expectation describes the random-matrix model,
+not the number of matches for the fixed matrix shown in the lab.
+
+The chart’s closed forms assume a single target solution. The toy’s measured
+median and the model’s expected work are different quantities. Realized
+syndromes can have more than one valid candidate, so a match to syndrome and
+weight verifies a candidate and gives no uniqueness guarantee.
 
 ## Known limitations
 

@@ -18,6 +18,9 @@ test('the primer, matrix and chart describe the displayed instance', async ({ pa
   await expect(page.getByText(/The planted vector gives one solution/)).toBeVisible();
   const faq = page.locator('.faq-item').filter({ hasText: 'Why is the measured dot not exactly on the curve?' });
   await expect(faq).toContainText('median of 15 runs');
+  await expect(page.locator('#work-chart-cap')).toContainText('The model assumes a single target solution');
+  await expect(page.locator('#work-chart-cap')).toContainText('can differ from the planted error');
+
   await expect(page.getByRole('link', { name: 'NIST selection notice' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'ISO/IEC amendment' })).toBeVisible();
 });
