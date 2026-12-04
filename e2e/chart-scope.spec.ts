@@ -26,6 +26,11 @@ test('the noisy-weight slider reports an information bound with explicit assumpt
   await page.goto('.');
   const noise = page.locator('#noise-slider');
   const reading = page.locator('#noise-out');
+  const panel = page.locator('[aria-labelledby=approx-h]');
+  await expect(panel).toContainText('studies the case where the number of ones in a block is known');
+  await expect(panel).toContainText('An exact count generally leaves their positions uncertain');
+  await expect(panel.getByRole('link', { name: 'Information-Set Decoding with Hints' }))
+    .toHaveAttribute('href', 'https://doi.org/10.1007/978-3-030-98365-9_4');
   await noise.fill('0');
   await expect(reading).toContainText('upper bound of about 2.8 bits');
   await noise.fill('10');

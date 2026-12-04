@@ -42,13 +42,12 @@ uncertain information. The separate information panel models those readings.
 
 ### Which hint channel this demo implements
 
-There are two distinct hint channels in this literature, and this demo implements
-one of them:
+The lesson executes one hint channel, models a second, and cites a third for context:
 
 | Channel | What leaks | Source | Here? |
 | --- | --- | --- | --- |
-| **Known error locations** | the exact value of an error coordinate `e_i` — the attacker learns *where the error is* | Horlemann, Puchinger, Renner, Schamberger, Wachter-Zeh, *Information-Set Decoding with Hints*, [ePrint 2021/279](https://eprint.iacr.org/2021/279) | **implemented and executed** (the perfect-hint slider) |
-| **Known subblock Hamming weights** | a noisy weight reading over a block of coordinates | same paper (template attacks) | **modelled** (the approximate-hint panel) |
+| **Known binary error coordinates** | A known one locates an error. A known zero rules out that position. | Horlemann, Puchinger, Renner, Schamberger, Wachter-Zeh, [*Information-Set Decoding with Hints*](https://doi.org/10.1007/978-3-030-98365-9_4) | **implemented for known ones** (the perfect-hint slider) |
+| **Known subblock Hamming weights** | An exact count of ones in a block. A noisy estimate leaves uncertainty about that count. | Same paper studies known exact counts. | **noisy estimate modelled** (the approximate-hint panel) |
 | **Syndrome entries over the integers** | a fault suppresses the modular reduction, so the attacker reads integer-valued *syndrome* components — Hint-ISD's "perfect hints" | Cayrel et al., Eurocrypt '21, as described in [ePrint 2026/341](https://eprint.iacr.org/2026/341) | **cited as related work, not simulated** |
 
 The third row is a genuinely different channel from the first: syndrome

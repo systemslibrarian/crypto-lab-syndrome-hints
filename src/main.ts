@@ -850,11 +850,8 @@ function sectionApprox(): HTMLElement {
     el('p', { class: 'eyebrow' }, [el('span', { class: 'tag tag-model' }, ['Model']), 'The other kind of hint']),
     el('h2', { id: 'approx-h' }, ['Approximate hints: soft, noisy side-channel leakage']),
     el('p', { class: 'lede' }, [
-      'The other hint in ISD-with-Hints (ePrint 2021/279) does not leak an exact bit — it leaks a ',
-      el('strong', {}, ['noisy Hamming weight']),
-      ' over a block of coordinates, the kind of thing a power trace gives you. Hint-ISD recasts this as ',
-      el('strong', {}, ['soft-decision decoding']),
-      ': instead of a yes/no, each coordinate gets a probability, and the attacker guesses the likely-zero positions first.',
+      el('a', { href: 'https://doi.org/10.1007/978-3-030-98365-9_4' }, ['Information-Set Decoding with Hints']),
+      ' studies the case where the number of ones in a block is known. An exact count generally leaves their positions uncertain. Here the slider varies the assumed uncertainty about the count after a noisy reading.',
     ]),
     el('div', { class: 'control' }, [
       el('label', { for: 'noise-slider' }, ['Assumed uncertainty about the weight after the reading (bits)']),

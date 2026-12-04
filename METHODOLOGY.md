@@ -8,7 +8,7 @@ a piece of code, a test, and a place in the UI. This document is that trace.
 | Item | Version / date | URL |
 | --- | --- | --- |
 | Syndrome Decoding with Hints (framing) — D'Achille, Esser, Kraus | IACR ePrint 2026/341 | <https://eprint.iacr.org/2026/341> |
-| Information-Set Decoding with Hints — Horlemann, Puchinger, Renner, Schamberger, Wachter-Zeh. **Source of both hints implemented here:** known error locations and known subblock Hamming weights | IACR ePrint 2021/279 | <https://eprint.iacr.org/2021/279> |
+| Information-Set Decoding with Hints — Horlemann, Puchinger, Renner, Schamberger, Wachter-Zeh. Studies known error locations, known error-free positions, and known subblock Hamming weights. | CBCrypto 2021, published 2022, pp. 60–83 | <https://doi.org/10.1007/978-3-030-98365-9_4> |
 | Fault attack revealing **syndrome entries over the integers** (Hint-ISD's "perfect hints"). A different channel — cited, **not** implemented | Cayrel et al., Eurocrypt 2021 | — |
 | Stern's algorithm | Stern 1989; Bernstein–Lange–Peters, PQCrypto 2008 | — |
 | Classic McEliece (real params) | mceliece348864, NIST L1 | <https://classic.mceliece.org/> |
@@ -19,9 +19,9 @@ fault attack it builds on "exploits a fault injection attack to reveal syndrome
 entries over the integers, referred to as perfect hints" — integer-valued
 *syndrome* components, with the modular reduction suppressed. That is **not** the
 channel this demo implements. What this demo implements is the **known error
-locations** hint of 2021/279 (the attacker learns which coordinates of `e` are
-set), plus 2021/279's known-subblock-weight hint as the modelled approximate
-path. 2026/341 supplies the framing this demo visualises — hints recast the SDP
+locations** hint (the student reveals a coordinate of `e` already known to
+be nonzero). The approximate panel models information about a block weight
+when the exact count is uncertain. 2026/341 supplies the framing this demo visualises — hints recast the SDP
 as soft-decision decoding, and adapted ISD interpolates from exponential toward
 polynomial — and is cited for that, not as the source of the leakage oracle.
 
