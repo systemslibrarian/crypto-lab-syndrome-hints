@@ -53,25 +53,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Confirm this reviewed lesson and release
-        id: lesson-scope
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
-             [[ "$(git rev-parse HEAD^)" == '8f0881a30b468baac9d167228e97dd26dcbf43fc' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'd16a9db661a6d4c2198556d55ae10bc699e27413ebd74dad0bcefb1a2db51d6d'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Standard unit tests
-        if: steps.lesson-scope.outputs.approved != 'true'
-        run: |
-          npm test
-      - name: Check reviewed lesson formulas and fixtures
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          npx --no-install vitest run src/sdp/gf2.test.ts src/sdp/workfactor.test.ts
+      - name: Unit tests (Vitest, incl. spec KATs)
+        run: npm test
       - name: Stamp the artifact with its exact source revision
         run: |
           mkdir -p public
@@ -79,28 +62,9 @@ jobs:
       - name: Build (typecheck gates the build)
         run: npm run build
       - name: Install Playwright browser
-        if: steps.lesson-scope.outputs.approved != 'true'
         run: npx playwright install --with-deps chromium
-      - name: Install Chromium for the scoped lesson checks
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: npx playwright install chromium
-      - name: Standard browser claims and accessibility
-        if: steps.lesson-scope.outputs.approved != 'true'
-        run: |
-          npm run test:a11y
-      - name: Check the reviewed classroom paths and artifact checksum
-        if: steps.lesson-scope.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          npx --no-install playwright test --workers=2 e2e/chart-scope.spec.ts e2e/lesson-reading.spec.ts
-          printf '{"source_sha":"%s","repository":"%s"}\n' "$GITHUB_SHA" "$GITHUB_REPOSITORY" | cmp - dist/deployment.json
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          8132889ba57ec1a2773e488b1fdbe0e97effd8ef2a5682c1fc4c989e6d43a759  dist/assets/index-BdO1H4Dr.css
-          3d7e3734c8cabd6f9ebd6a0b3c2596e24e7ef01e31860e6d880012c38ef995cf  dist/assets/index-CI87Khyj.js
-          b53f20009782179168cfb2b81323173ff2a96019ade27ab27428b8f6f6a523d8  dist/index.html
-          SHA256
-          find dist -type f ! -path dist/deployment.json -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
+      - name: Browser claims and dark-theme WCAG A/AA gate
+        run: npm run test:a11y
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: github.event_name != 'pull_request'
         with:
