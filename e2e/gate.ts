@@ -409,7 +409,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // ── The attacker's view of the error vector, both ways ─────────────────
   await page.getByRole('button', { name: /show planted truth/i }).click();
   await scan(page, `${theme} / planted truth revealed`);
-  await page.getByRole('button', { name: /hide planted truth/i }).click();
+  await page.getByRole('button', { name: /show planted truth/i, pressed: true }).click();
   await scan(page, `${theme} / attacker view only`);
 
   // ── The mirrored slider on the curve card ──────────────────────────────

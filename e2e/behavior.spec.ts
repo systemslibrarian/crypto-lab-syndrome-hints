@@ -60,8 +60,16 @@ test('attacker view hides the secret; Show planted truth reveals it', async ({ p
   // Before revealing, at 0 hints every coordinate is unknown to the attacker.
   await setSlider(page, '#hint-slider', '0');
   await expect(page.locator('.bit-row .bit.unknown').first()).toBeVisible();
-  await page.getByRole('button', { name: /show planted truth/i }).click();
+  const reveal = page.getByRole('button', { name: 'Show planted truth', exact: true });
+  await expect(reveal).toHaveAttribute('aria-pressed', 'false');
+  await reveal.press('Space');
+  await expect(reveal).toBeFocused();
+  await expect(reveal).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.bit-row .bit.support').first()).toBeVisible();
+  await reveal.press('Space');
+  await expect(reveal).toBeFocused();
+  await expect(reveal).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.bit-row .bit.unknown')).toHaveCount(64);
 });
 
 test('no horizontal overflow at a 375px phone width', async ({ page }) => {

@@ -379,10 +379,9 @@ function sectionAttack(): HTMLElement {
     role: 'group',
     'aria-label': 'The error vector from the attacker’s view; ? means unknown, 🔓 means leaked',
   });
-  const revealBtn = el('button', { type: 'button', class: 'preset' }, ['Show planted truth']);
+  const revealBtn = el('button', { type: 'button', class: 'preset', 'aria-pressed': 'false' }, ['Show planted truth']);
   revealBtn.addEventListener('click', () => {
     revealTruth = !revealTruth;
-    revealBtn.textContent = revealTruth ? 'Hide planted truth' : 'Show planted truth';
     revealBtn.setAttribute('aria-pressed', String(revealTruth));
     notify();
   });
