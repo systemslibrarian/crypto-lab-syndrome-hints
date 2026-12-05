@@ -84,7 +84,7 @@ This demo makes that concrete:
    `?` for unknown, `🔓` for leaked — with an optional "show planted truth"), then
    press **Run**, **Run both**, or **Reset**. Each run is 15 seeded attacks; a
    **comparative results table** records the median work with a p10–p90 spread,
-   the median permutations, and the `H·e = s` verification for every run.
+   the median permutations, and the number of seeds that returned a candidate checked for both syndrome and weight. The median includes work spent on any seeds that stopped without a verified candidate.
 2. **Watch it collapse** — the headline chart: **two real work-factor curves**
    (Prange and Stern) versus hint count. The vertical gap compares the
    work estimates at the same number of hints; sliding right is the hint axis. Both fall to the polynomial floor

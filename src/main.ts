@@ -87,8 +87,8 @@ interface RunRecord {
   p10Bits: number;
   p90Bits: number;
   medianIters: number;
-  verified: boolean;
-  /** One genuine recovered error vector (verified) to display. */
+  verifiedTrials: number;
+  /** The first seed’s outcome, shown as a sample. */
   sample: AttackResult;
 }
 
@@ -104,14 +104,14 @@ let runCounter = 0;
 function runExperiment(algo: Algo, count: number): RunRecord {
   const works: number[] = [];
   const iters: number[] = [];
-  let verified = true;
+  let verifiedTrials = 0;
   let sample = runSolver(algo, count, 1);
   for (let seed = 1; seed <= TRIALS; seed++) {
     const r = runSolver(algo, count, seed);
     if (seed === 1) sample = r;
     works.push(r.work);
     iters.push(r.iterations);
-    verified = verified && r.solved && r.verified;
+    if (r.solved && r.verified) verifiedTrials += 1;
   }
   works.sort((a, b) => a - b);
   iters.sort((a, b) => a - b);
@@ -127,7 +127,7 @@ function runExperiment(algo: Algo, count: number): RunRecord {
     p10Bits: toBits(quantile(works, 0.1)),
     p90Bits: toBits(quantile(works, 0.9)),
     medianIters: quantile(iters, 0.5),
-    verified,
+    verifiedTrials,
     sample,
   };
   runLog.unshift(rec); // newest first
@@ -286,7 +286,7 @@ function sectionPrimer(): HTMLElement {
     el('p', { class: 'eyebrow' }, [el('span', { class: 'step-num' }, ['3']), 'Inspect the instance']),
     el('h2', { id: 'primer-h' }, ['The syndrome-decoding instance, for real']),
     el('p', { class: 'lede' }, [
-      'This is the very instance the attack above ran on — a genuine one over F₂: a public parity-check matrix ',
+      'The solver and the hand check use the same instance over F₂: a public parity-check matrix ',
       el('code', {}, ['H']),
       ` (${MAIN.r}×${MAIN.n}) and a syndrome `,
       el('code', {}, ['s']),
@@ -294,7 +294,7 @@ function sectionPrimer(): HTMLElement {
       el('code', {}, ['e']),
       ` of weight ${MAIN.w} with `,
       el('code', {}, ['H·e = s']),
-      '. The planted vector gives one solution. Others can satisfy the same syndrome and weight bound. Each syndrome bit is the parity of the positions in its row.',
+      '. The planted vector gives one solution. Others can satisfy the same syndrome and weight bound. Each syndrome bit is the parity of the error bits selected by the ones in that matrix row.',
     ]),
     el('p', { class: 'prose' }, [
       'This exercise supplies H directly. Scheme specifications define their own public-key encodings. For example, Classic McEliece publishes the non-identity part of a systematic parity-check matrix and keeps the decoding trapdoor private.',
@@ -395,7 +395,7 @@ function sectionAttack(): HTMLElement {
     el('caption', { class: 'visually-hidden' }, [
       'Every attack you run, newest first: algorithm, hints, residual instance, median work over ' +
         TRIALS +
-        ' seeds with a p10–p90 spread, median permutations, and whether the recovered error verified.',
+        ' seeds with a p10–p90 spread, median permutations, and the number of seeds with a verified candidate.',
     ]),
     el('thead', {}, [
       el('tr', {}, [
@@ -431,9 +431,9 @@ function sectionAttack(): HTMLElement {
           el('td', { class: 'mono' }, [`${r.p10Bits.toFixed(1)}–${r.p90Bits.toFixed(1)}`]),
           el('td', { class: 'mono' }, [r.medianIters.toLocaleString()]),
           el('td', {}, [
-            r.verified
-              ? el('span', { class: 'cmp-pass' }, ['✓ H·e=s'])
-              : el('span', { class: 'cmp-fail' }, ['✗']),
+            el('span', { class: r.verifiedTrials === r.trials ? 'cmp-pass' : 'cmp-fail' }, [
+              `${r.verifiedTrials} of ${r.trials} (H·e=s and weight)`,
+            ]),
           ]),
         ]),
       );
@@ -469,16 +469,16 @@ function sectionAttack(): HTMLElement {
 
   function renderResult(recs: RunRecord[]) {
     clear(result);
-    // Show one genuine recovered, verified error vector (the "break it" moment).
-    const withE = recs.find((r) => r.sample.recovered) ?? recs[0];
+    // The vector comes from a sample seed. Batch totals describe all seeds.
+    const withE = recs.find((r) => r.sample.solved && r.sample.verified && r.sample.recovered) ?? recs[0];
     const sample = withE.sample;
-    const solved = sample.solved && sample.recovered;
+    const solved = sample.solved && sample.verified && sample.recovered;
 
     result.append(
       el('div', { class: 'meter' }, [
         el('span', { class: `meter-badge ${solved ? 'state-broken' : 'state-hard'}` }, [
           solved ? '💥' : '🛡️',
-          solved ? 'error recovered' : 'no solution within the cap',
+          solved ? 'Verified candidate for the sample seed' : 'No verified candidate for the sample seed',
         ]),
         el('p', { class: 'meter-text' }, [
           ...recs.map((r) =>
@@ -488,7 +488,9 @@ function sectionAttack(): HTMLElement {
                 `: median ${fmtBits(r.medianBits)} (p10–p90 ${r.p10Bits.toFixed(1)}–${r.p90Bits.toFixed(1)}), ` +
                   `${r.medianIters.toLocaleString()} median permutations over ${r.trials} seeds. `,
               ),
-              r.verified ? el('span', { class: 'cmp-pass' }, ['✓ verified']) : el('span', { class: 'cmp-fail' }, ['✗']),
+              el('span', { class: r.verifiedTrials === r.trials ? 'cmp-pass' : 'cmp-fail' }, [
+                `${r.verifiedTrials} of ${r.trials} verified`,
+              ]),
             ]),
           ),
         ]),
@@ -499,14 +501,14 @@ function sectionAttack(): HTMLElement {
       result.append(
         el('p', { class: 'readout-line mono' }, [`recovered e = ${bitstring(sample.recovered)}`]),
         el('p', { class: 'footnote' }, [
-          `Residual instance the ${state.hints} hint${state.hints === 1 ? '' : 's'} left: length n=${sample.reduced.n}, weight w=${sample.reduced.w}.` +
+          `Residual instance the ${withE.hints} hint${withE.hints === 1 ? '' : 's'} left: length n=${sample.reduced.n}, weight w=${sample.reduced.w}.` +
             (sternParams && sternParams.p > 0 ? ` Stern used p=${sternParams.p}, ℓ=${sternParams.l}.` : ''),
           ' This recovers the error vector e — not a decryption forgery.',
         ]),
       );
     } else {
       result.append(
-        el('p', { class: 'footnote' }, ['Leak more hints and try again — the residual search is still beyond the cap.']),
+        el('p', { class: 'footnote' }, ['This sample ended without a verified candidate. The counts above report the outcome across all seeds.']),
       );
     }
   }
@@ -685,7 +687,7 @@ function sectionAttack(): HTMLElement {
 function sectionCurve(): HTMLElement {
   const chartHost = el('figure', { class: 'chart-wrap', role: 'group', 'aria-label': 'Work-factor curves' });
   const chartCap = el('figcaption', { class: 'chart-cap', id: 'work-chart-cap' }, [
-    'Modelled total work (log₂ elementary operations) versus the number of revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. The model assumes a single target solution. A candidate that matches the syndrome and weight bound can differ from the planted error. Dots show the median work counted in a completed batch, and the vertical line marks the current hint count. The table shows the same values.',
+    'Modelled total work (log₂ elementary operations) versus the number of revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. The model assumes a single target solution. A candidate that matches the syndrome and weight bound can differ from the planted error. Dots show the median work spent across a batch, including any seed that stopped without a verified candidate, and the vertical line marks the current hint count. The table shows the same values.',
   ]);
   const chartDesc = el('p', { class: 'visually-hidden', id: 'work-chart-desc', role: 'status', 'aria-live': 'polite' });
   const dataBody = el('tbody');

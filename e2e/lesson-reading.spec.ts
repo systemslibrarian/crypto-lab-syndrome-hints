@@ -16,6 +16,9 @@ test('the primer, matrix and chart describe the displayed instance', async ({ pa
   await activity.locator('summary').click();
   await expect(activity.locator('.bit-row button')).toHaveCount(columns);
   await expect(page.getByText(/The planted vector gives one solution/)).toBeVisible();
+  await expect(page.getByText(/parity of the error bits selected by the ones in that matrix row/)).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'Verified', exact: true })).toBeAttached();
+  await expect(page.locator('#work-chart-cap')).toContainText('including any seed that stopped without a verified candidate');
   const faq = page.locator('.faq-item').filter({ hasText: 'Why is the measured dot not exactly on the curve?' });
   await expect(faq).toContainText('median of 15 runs');
   await expect(page.locator('#work-chart-cap')).toContainText('The model assumes a single target solution');

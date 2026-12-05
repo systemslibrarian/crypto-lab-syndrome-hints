@@ -89,7 +89,9 @@ expected other matches. That expectation describes the random-matrix model,
 not the number of matches for the fixed matrix shown in the lab.
 
 The chart’s closed forms assume a single target solution. The toy’s measured
-median and the model’s expected work are different quantities. Realized
+median of work spent and the model’s expected work are different quantities.
+The batch counts checked candidates separately. Its median includes work spent
+on any seeds that did not produce a verified candidate before stopping. Realized
 syndromes can have more than one valid candidate, so a match to syndrome and
 weight verifies a candidate and gives no uniqueness guarantee.
 
