@@ -12,7 +12,11 @@ test('the last unrevealed coordinate is distinct from fully revealed support', a
   expect(max).toBe(11);
   const meter = page.locator('[aria-labelledby=attack-h] .meter-badge').first();
   const status = page.locator('#work-chart-desc');
+  const errorRow = page.getByRole('group', { name: /The error vector/ });
+  const unknownBits = errorRow.getByRole('img', { name: /unknown to the attacker/ });
+  const inferredZeros = errorRow.getByRole('img', { name: /zero inferred from the known weight/ });
   await slider.fill(String(max - 1));
+  await expect(unknownBits).toHaveCount(64 - (max - 1));
   await expect(page.locator('#hint-slider-2')).toHaveValue(String(max - 1));
   await expect(meter).toContainText('SUPPORT PARTLY REVEALED');
   await expect(status).toContainText('1 support coordinate remains unknown');
@@ -20,6 +24,11 @@ test('the last unrevealed coordinate is distinct from fully revealed support', a
   await expect(meter).toContainText('SUPPORT FULLY REVEALED');
   await expect(status).toContainText('same modelled work');
   await expect(status).toContainText('No support coordinates remain unknown');
+  await expect(unknownBits).toHaveCount(0);
+  await expect(inferredZeros).toHaveCount(64 - max);
+  await slider.fill(String(max - 1));
+  await expect(unknownBits).toHaveCount(64 - (max - 1));
+  await expect(inferredZeros).toHaveCount(0);
 });
 
 test('the noisy-weight slider reports an information bound with explicit assumptions', async ({ page }) => {

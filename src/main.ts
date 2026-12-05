@@ -535,6 +535,10 @@ function sectionAttack(): HTMLElement {
         glyph = '🔓';
         cls = 'bit set support hint-known';
         aria = `Position ${i}: leaked, error bit 1`;
+      } else if (cur.w === 0) {
+        glyph = '0';
+        cls = 'bit';
+        aria = `Position ${i}: zero inferred from the known weight`;
       } else if (revealTruth) {
         glyph = isSupport ? '1' : '0';
         cls = `bit${isSupport ? ' set support' : ''}`;
@@ -566,7 +570,7 @@ function sectionAttack(): HTMLElement {
       cls = 'state-broken';
       icon = '⛔';
       label = 'SUPPORT FULLY REVEALED';
-      note = 'Every nonzero position in this classroom example has been revealed. No unknown support remains to search.';
+      note = 'Every nonzero position in this classroom example has been revealed. The known weight tells us that every other coordinate is zero.';
     } else if (s.hints > 0) {
       cls = 'state-draining';
       icon = '⚠️';
