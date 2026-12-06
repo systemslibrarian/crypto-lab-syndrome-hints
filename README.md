@@ -67,14 +67,19 @@ This demo makes that concrete:
 
 - **Real crypto.** `src/sdp/` hand-rolls the F₂ linear algebra, builds genuine
   SDP instances (`H`, `s`, planted low-weight `e`), and runs **two real ISD
-  solvers** — Prange (`src/sdp/isd.ts`) and Stern (`src/sdp/stern.ts`) — each of
-  which recovers `e` and **verifies `H·e = s`**. Stern performs a genuine
+  solvers** — Prange (`src/sdp/isd.ts`) and Stern (`src/sdp/stern.ts`). If a solver
+  finds a candidate, the lab checks **both the syndrome and the weight bound**.
+  Stern performs a genuine
   birthday/collision search over the information set, not a Prange loop renamed.
   The perfect-hint path is executed for both, not simulated.
 - **Security model.** The attacker sees only `(H, s)` plus whatever hints you
   leak. Nothing is persisted; every instance is generated per session from a seed.
-- **What it recovers.** The **error vector `e`** — *not* a decryption forgery or a
-  full key. That distinction is stated throughout the UI.
+- **What a verified result establishes.** The candidate satisfies the displayed
+  syndrome and weight bound. More than one error vector can meet those checks.
+  The planted vector is one solution, and matching the syndrome does not
+  establish that the candidate is the planted vector. A solver can also stop
+  without a verified candidate. The exercise demonstrates syndrome decoding
+  on the displayed instance.
 
 ## Exhibits
 
