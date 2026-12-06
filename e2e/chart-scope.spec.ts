@@ -45,6 +45,15 @@ test('the noisy-weight slider reports an information bound with explicit assumpt
   await noise.fill('10');
   await expect(reading).toContainText('upper bound of about 1.8 bits');
   await expect(reading).toContainText('1.0 bits of remaining uncertainty');
+  await expect(noise).toHaveAttribute('aria-valuetext', '1.0 bits of remaining uncertainty');
+  await noise.fill('28');
+  await expect(reading).toContainText('upper bound of about 0.007 bits');
+  await noise.press('End');
+  await expect(noise).toHaveAttribute('aria-valuetext', 'Maximum uncertainty, about 2.807 bits');
+  await expect(reading).toContainText('upper bound of about 0.0 bits');
+  await noise.press('Home');
+  await expect(reading).toContainText('upper bound of about 2.8 bits');
+
   await expect(page.locator('[aria-labelledby=approx-h]')).toContainText('The bound does not predict decoding work');
   const { violations } = await new AxeBuilder({page}).include('[aria-labelledby=approx-h]').include('[aria-labelledby=curve-h]').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
   expect(violations).toEqual([]);

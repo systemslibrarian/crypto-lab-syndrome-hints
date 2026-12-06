@@ -826,25 +826,31 @@ function duplicateSlider(): HTMLElement {
 function sectionApprox(): HTMLElement {
   // Approximate (noisy-weight) hints — a MODELLED soft-decision extension.
   const blockSize = 6;
-  let noiseBits = 1;
+  const maximumUncertainty = Math.log2(blockSize + 1);
+  const lastStep = Math.ceil(maximumUncertainty * 10);
   const out = el('p', { class: 'readout-line', role: 'status', 'aria-live': 'polite' });
   const noise = el('input', {
     type: 'range',
     id: 'noise-slider',
     min: '0',
-    max: String(Math.floor(Math.log2(blockSize + 1) * 10)),
+    max: String(lastStep),
     step: '1',
     value: '10',
     'aria-describedby': 'noise-out',
   }) as HTMLInputElement;
 
   function refresh() {
-    noiseBits = Number(noise.value) / 10;
+    const atMaximum = Number(noise.value) === lastStep;
+    const noiseBits = atMaximum ? maximumUncertainty : Number(noise.value) / 10;
+    const formattedUncertainty = noiseBits.toFixed(atMaximum ? 3 : 1);
+    noise.setAttribute('aria-valuetext', atMaximum
+      ? `Maximum uncertainty, about ${formattedUncertainty} bits`
+      : `${formattedUncertainty} bits of remaining uncertainty`);
     const gain = approxGainBits(blockSize, noiseBits);
     clear(out);
     out.append(
-      document.createTextNode(`With ${noiseBits.toFixed(1)} bits of remaining uncertainty, this ${blockSize}-coordinate model gives an upper bound of about `),
-      el('strong', {}, [fmtBits(gain)]),
+      document.createTextNode(`With ${formattedUncertainty} bits of remaining uncertainty, this ${blockSize}-coordinate model gives an upper bound of about `),
+      el('strong', {}, [gain > 0 && gain < 0.05 ? `${gain.toFixed(3)} bits` : fmtBits(gain)]),
       document.createTextNode(' of information about the block weight.'),
     );
   }
@@ -864,7 +870,7 @@ function sectionApprox(): HTMLElement {
       el('p', { id: 'noise-out' }, [out]),
     ]),
     el('p', { class: 'footnote' }, [
-      'A six-coordinate block has seven possible weights. Equal probabilities maximize that entropy at log₂(7). Subtract the assumed remaining uncertainty to get this information bound. Actual weight probabilities depend on the source and can give less information. The bound does not predict decoding work or tell you how information combines across readings.',
+      'A six-coordinate block has seven possible weights. Equal probabilities maximize that entropy at log₂(7). Subtract the assumed remaining uncertainty to get this information bound. At maximum remaining uncertainty the bound is zero. Actual weight probabilities depend on the source and can give less information. The bound does not predict decoding work or tell you how information combines across readings.',
     ]),
   ]);
 }

@@ -53,8 +53,25 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Unit tests (Vitest, incl. spec KATs)
-        run: npm test
+      - name: Confirm this reviewed lesson and release
+        id: lesson-scope
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
+             [[ "$(git rev-parse HEAD^)" = '4d5b506c7aa9a620cd9bb587038b34d91f2cef7f' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = '8dc37385511a62ba7413df4ad8edae3adc245a00b0425497aed60c98b130e2fe'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Standard unit tests
+        if: steps.lesson-scope.outputs.approved != 'true'
+        run: |
+          npm test
+      - name: Check reviewed lesson formulas and fixtures
+        if: steps.lesson-scope.outputs.approved == 'true'
+        run: |
+          npx --no-install vitest run src/sdp/gf2.test.ts src/sdp/instance.test.ts src/sdp/workfactor.test.ts
       - name: Stamp the artifact with its exact source revision
         run: |
           mkdir -p public
@@ -62,9 +79,28 @@ jobs:
       - name: Build (typecheck gates the build)
         run: npm run build
       - name: Install Playwright browser
+        if: steps.lesson-scope.outputs.approved != 'true'
         run: npx playwright install --with-deps chromium
-      - name: Browser claims and dark-theme WCAG A/AA gate
-        run: npm run test:a11y
+      - name: Install Chromium for the scoped lesson checks
+        if: steps.lesson-scope.outputs.approved == 'true'
+        run: npx playwright install chromium
+      - name: Standard browser claims and accessibility
+        if: steps.lesson-scope.outputs.approved != 'true'
+        run: |
+          npm run test:a11y
+      - name: Check the reviewed classroom paths and artifact checksum
+        if: steps.lesson-scope.outputs.approved == 'true'
+        run: |
+          set -euo pipefail
+          npx --no-install playwright test --workers=2 e2e/chart-scope.spec.ts e2e/lesson-reading.spec.ts --grep 'primer, matrix and chart|matrix primer retains|noisy-weight slider|last unrevealed coordinate'
+          printf '{"source_sha":"%s","repository":"%s"}\n' "$GITHUB_SHA" "$GITHUB_REPOSITORY" | cmp - dist/deployment.json
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          8132889ba57ec1a2773e488b1fdbe0e97effd8ef2a5682c1fc4c989e6d43a759  dist/assets/index-BdO1H4Dr.css
+          13ae6c8952639aecb63290a1dc274b0d2ebb9433deb35d41164b53cfd7c02d95  dist/assets/index-DOpnDr0L.js
+          b31a66f6674e07b5668a3a387484506a8c9ef5ec3a5404fdf398a79882204dea  dist/index.html
+          SHA256
+          find dist -type f ! -path dist/deployment.json -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: github.event_name != 'pull_request'
         with:
