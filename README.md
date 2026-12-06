@@ -103,8 +103,11 @@ This demo makes that concrete:
    candidate.
 4. **Approximate hints (model)** — the soft-decision recasting of a noisy
    Hamming-weight leak. The slider gives an information upper bound using
-   assumed remaining uncertainty and up to seven equally likely weights. It
-   does not measure decoding work.
+   the assumed conditional entropy averaged over possible readings. Seven equally
+   likely weights maximize prior entropy at log₂(7). Six independent fair bits
+   give a nonuniform weight distribution with 2.333 bits of prior entropy.
+   The calculation bounds mutual information about the weight and does not
+   measure decoding work.
 5. **McEliece vs HQC** — the error-weight *mechanism* on two toys: a lower-weight
    error reaches polynomial time after fewer informative support hints, and the
    code length does not enter this bound. Illustrative, not a scaled model of

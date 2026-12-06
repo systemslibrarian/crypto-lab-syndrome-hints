@@ -195,8 +195,8 @@ export function workCurve(p: CurveParams): CurvePoint[] {
 }
 
 /**
- * Upper bound for information about a single block weight under the assumed
- * remaining uncertainty. A size-b block has at most b+1 possible weights and
+ * Upper bound on mutual information about a block weight given an assumed
+ * conditional entropy averaged over readings. A size-b block has at most b+1 possible weights and
  * therefore at most log2(b+1) bits of weight entropy. This is an information
  * budget for the noisy-weight panel. It does not quantify decoding work.
  */

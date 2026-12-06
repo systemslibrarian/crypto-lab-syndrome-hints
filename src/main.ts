@@ -828,7 +828,7 @@ function sectionApprox(): HTMLElement {
   const blockSize = 6;
   const maximumUncertainty = Math.log2(blockSize + 1);
   const lastStep = Math.ceil(maximumUncertainty * 10);
-  const out = el('p', { class: 'readout-line', role: 'status', 'aria-live': 'polite' });
+  const out = el('p', { id: 'noise-out', class: 'readout-line', role: 'status', 'aria-live': 'polite' });
   const noise = el('input', {
     type: 'range',
     id: 'noise-slider',
@@ -845,13 +845,13 @@ function sectionApprox(): HTMLElement {
     const formattedUncertainty = noiseBits.toFixed(atMaximum ? 3 : 1);
     noise.setAttribute('aria-valuetext', atMaximum
       ? `Maximum uncertainty, about ${formattedUncertainty} bits`
-      : `${formattedUncertainty} bits of remaining uncertainty`);
+      : `${formattedUncertainty} bits of average remaining uncertainty`);
     const gain = approxGainBits(blockSize, noiseBits);
     clear(out);
     out.append(
-      document.createTextNode(`With ${formattedUncertainty} bits of remaining uncertainty, this ${blockSize}-coordinate model gives an upper bound of about `),
+      document.createTextNode(`With ${formattedUncertainty} bits of average remaining uncertainty, this ${blockSize}-coordinate model gives an upper bound of about `),
       el('strong', {}, [gain > 0 && gain < 0.05 ? `${gain.toFixed(3)} bits` : fmtBits(gain)]),
-      document.createTextNode(' of information about the block weight.'),
+      document.createTextNode(' of mutual information about the block weight.'),
     );
   }
   noise.addEventListener('input', refresh);
@@ -862,15 +862,15 @@ function sectionApprox(): HTMLElement {
     el('h2', { id: 'approx-h' }, ['Approximate hints: soft, noisy side-channel leakage']),
     el('p', { class: 'lede' }, [
       el('a', { href: 'https://doi.org/10.1007/978-3-030-98365-9_4' }, ['Information-Set Decoding with Hints']),
-      ' studies the case where the number of ones in a block is known. An exact count generally leaves their positions uncertain. Here the slider varies the assumed uncertainty about the count after a noisy reading.',
+      ' studies the case where the number of ones in a block is known. An exact count generally leaves their positions uncertain. Here the slider sets the assumed remaining uncertainty about the count, averaged over all possible noisy readings.',
     ]),
     el('div', { class: 'control' }, [
-      el('label', { for: 'noise-slider' }, ['Assumed uncertainty about the weight after the reading (bits)']),
+      el('label', { for: 'noise-slider' }, ['Assumed average remaining uncertainty about the weight (bits)']),
       noise,
-      el('p', { id: 'noise-out' }, [out]),
+      out,
     ]),
     el('p', { class: 'footnote' }, [
-      'A six-coordinate block has seven possible weights. Equal probabilities maximize that entropy at log₂(7). Subtract the assumed remaining uncertainty to get this information bound. At maximum remaining uncertainty the bound is zero. Actual weight probabilities depend on the source and can give less information. The bound does not predict decoding work or tell you how information combines across readings.',
+      'A six-coordinate block has seven possible weights. Equal probabilities give the largest prior entropy, log₂(7) bits. Mutual information is the prior entropy minus the average remaining entropy. Using the largest possible prior gives the bound. For six independent fair bits, the weights have unequal probabilities and their prior entropy is only about 2.333 bits. At 1 bit of average remaining uncertainty, that example gives about 1.333 bits of information, below the displayed bound. The bound does not predict decoding work or tell you how information combines across readings.',
     ]),
   ]);
 }
