@@ -1,7 +1,7 @@
 import './styles.css';
 import { el, clear, $ } from './ui/dom';
 import { drawChart, type Series } from './ui/chart';
-import { bitstring, fmtBits, bitsToWork } from './ui/format';
+import { bitstring, candidateReadout, fmtBits, bitsToWork } from './ui/format';
 import { matVec, weight, type Vec } from './sdp/gf2';
 import { makeInstance } from './sdp/instance';
 import { runAttack } from './sdp/isd';
@@ -892,10 +892,15 @@ function sectionCompare(): HTMLElement {
       const withHints = runAttack(toy, allHints, { seed: 7 });
       clear(runOut);
       runOut.append(
-        el('span', { class: 'cmp-pass' }, ['✓']),
-        document.createTextNode(
-          ` no hints: ${noHints.iterations.toLocaleString()} iterations. With all ${c.hintsToPoly} support hints: ${withHints.iterations} iterations (polynomial).`,
-        ),
+        'No hints: ',
+        el('span', { class: noHints.verified ? 'cmp-pass' : 'cmp-fail' }, [
+          candidateReadout(noHints.verified, noHints.iterations),
+        ]),
+        `. With all ${c.hintsToPoly} support hints: `,
+        el('span', { class: withHints.verified ? 'cmp-pass' : 'cmp-fail' }, [
+          candidateReadout(withHints.verified, withHints.iterations),
+        ]),
+        '.',
       );
     });
 
@@ -939,6 +944,9 @@ function sectionCompare(): HTMLElement {
       '. These two toys are set at different weights (w = 6 vs w = 3) to show that — run both and compare their hints-to-polynomial counts. They illustrate the mechanism; they are ',
       el('strong', {}, ['not scaled models']),
       ' of the real schemes.',
+    ]),
+    el('p', { class: 'footnote' }, [
+      'Each trial reports whether Prange verified the candidate against the displayed syndrome and weight bound. Zero search iterations can still include a verification check.',
     ]),
     grid,
     el('p', { class: 'footnote' }, [
@@ -1104,7 +1112,7 @@ function sectionGaps(): HTMLElement {
       el('li', {}, [el('span', { class: 'tag tag-real' }, ['Real']), ' The instances, the syndromes, and both perfect-hint ISD attacks — Prange and Stern — are executed and verified (H·e = s). Only these two algorithms are implemented.']),
       el('li', {}, [el('span', { class: 'tag tag-model' }, ['Model']), ' The work-factor curves (Prange and Stern expectations) and the noisy-weight information bound: transparent formulas, labelled where shown. MMT and BJMM are named as further refinements but are NOT implemented.']),
       el('li', {}, [el('span', { class: 'tag tag-model' }, ['Adapted']), ' A perfect hint here is a direct error-coordinate reveal — the “known error locations” hint of ISD-with-Hints (ePrint 2021/279). It is NOT the Cayrel et al. fault channel, which leaks syndrome entries over the integers; that one is cited, not implemented. The slider leaks the informative (support) coordinates, so the “≈ w hints to polynomial” bound is this leakage model’s best case, not a verbatim restatement of Hint-ISD’s general result.']),
-      el('li', {}, ['Both algorithms recover the error vector e. Neither produces a decryption forgery or a full key recovery, and the demo does not model the physical acquisition that produces hints.']),
+      el('li', {}, ['A verified result gives a candidate with the required syndrome and weight bound. The planted vector is one example of such a candidate. The lesson supplies hints directly and leaves physical acquisition outside its scope.']),
     ]),
   ]);
 }

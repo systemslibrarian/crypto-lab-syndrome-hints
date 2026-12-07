@@ -26,3 +26,13 @@ export function fmtBits(bits: number): string {
 export function bitstring(v: Uint8Array): string {
   return Array.from(v, (b) => (b ? '1' : '0')).join('');
 }
+
+
+/** Describe a single solver run from its verification result and search count. */
+export function candidateReadout(verified: boolean, iterations: number): string {
+  const count = iterations.toLocaleString();
+  const unit = iterations === 1 ? 'iteration' : 'iterations';
+  return verified
+    ? `Verified candidate · ${count} search ${unit}`
+    : `No verified candidate in this run · ${count} search ${unit}`;
+}

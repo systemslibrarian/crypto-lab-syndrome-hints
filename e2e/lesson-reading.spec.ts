@@ -28,6 +28,20 @@ test('the primer, matrix and chart describe the displayed instance', async ({ pa
   await expect(page.getByRole('link', { name: 'ISO/IEC amendment' })).toBeVisible();
 });
 
+test('the toy comparison announces its candidate verification and zero-iteration scope', async ({ page }) => {
+  await page.goto('.');
+  const comparison = page.locator('section[aria-labelledby="compare-h"]');
+  await expect(comparison).toContainText('whether Prange verified the candidate');
+  await expect(comparison).toContainText('Zero search iterations can still include a verification check.');
+  await expect(comparison.getByRole('status')).toHaveCount(2);
+  for (const result of await comparison.getByRole('status').all()) {
+    await expect(result).toBeEmpty();
+  }
+  const { violations } = await new AxeBuilder({ page }).include('section[aria-labelledby="compare-h"]')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});
+
 for (const width of [1280, 380]) {
   test(`matrix primer retains keyboard focus and checks candidate parity at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
