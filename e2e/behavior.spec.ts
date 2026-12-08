@@ -85,7 +85,7 @@ test('HQC comparison identifies the updated parameter and the toy-model limit', 
   const comparison = page.locator('#compare-h').locator('..');
   await expect(comparison).toContainText('secret-vector weight ω = 67');
   await expect(comparison).toContainText('injected error weight t = 64');
-  await expect(comparison).toContainText('three more for HQC');
-  await expect(comparison).toContainText('not a valid cross-scheme security comparison');
+  await expect(comparison).toContainText('that secret-vector weight cannot supply the error weight for this toy rule');
+  await expect(comparison).toContainText('The toy results cannot rank the two schemes.');
   await expect(comparison.locator('a[href="https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf"]')).toHaveCount(2);
 });

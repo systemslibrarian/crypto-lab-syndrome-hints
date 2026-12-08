@@ -55,7 +55,7 @@ reproduction of either paper's formal analysis.
 | Measured medians land near the modelled curves | calibration | `sdp/*` counters | `adversarial.test.ts` (calibration) | Chart dots + data table |
 | Solvers are bounded-weight decoders, fail-closed on bad hints | correctness | `sdp/isd.ts`, `sdp/stern.ts` | `adversarial.test.ts` | — |
 | A lower-weight error falls to poly after fewer hints; code length does not enter the bound (mechanism, shown on toys) | error-weight mechanism | `sdp/schemes.ts`, `sdp/workfactor.ts` `hintsToPolynomial` | `workfactor.test.ts` | Compare card |
-| Quoted Level-1 weights are different quantities (McEliece injected error t = 64 vs HQC-1 secret-vector ω = 67); toy substitution gives 64 vs 67 hints but cannot rank the schemes | HQC specification 2026-10-12 Table 8 and this toy model | `sdp/schemes.ts` `realWeight` | `workfactor.test.ts` | Compare footnote, FAQ |
+| Quoted Level-1 weights are different quantities (McEliece injected error t = 64 vs HQC-1 secret-vector ω = 67); HQC secret-vector weight cannot supply the toy rule’s error weight | HQC specification 2026-10-12 Table 8 and this toy model | `sdp/schemes.ts` `realWeight` | `workfactor.test.ts` | Compare footnote, FAQ |
 | Recovers `e`, not a decryption forgery | scope | — | — | Attack footnote, caveats, README |
 
 ## The work unit (operation ledger)
@@ -104,12 +104,9 @@ weight verifies a candidate and gives no uniqueness guarantee.
 - MMT/BJMM are not implemented.
 - The McEliece-vs-HQC toys illustrate the weight→hints mechanism at two
   deliberately separated weights; they are not scaled models of the real schemes.
-  Substituting quoted Level-1 weights into `hintsToPolynomial` gives 64 for
-  mceliece348864 and 67 for HQC-1 after the 12 October 2026 HQC update. These
-  are *not* identical security parameters: McEliece's `t` weights an injected
-  error, while HQC's `ω` weights each sparse secret vector; HQC's decoding noise
-  is composite. Neither the three-hint numerical difference nor the two toy
-  curves rank deployed schemes. Hint-ISD's broader conclusion rests on its
-  full estimator and leakage model, which this demo does not reproduce.
+  McEliece's `t` weights an injected error. HQC's `ω` weights each sparse
+  secret vector, and HQC's decoder handles composite noise. The HQC secret-vector
+  weight cannot supply the error weight for the toy rule. Comparing deployed
+  schemes requires a separate analysis of their constructions and leakage models.
 - Stern's estimator omits lower-order terms; it is calibrated, not derived to full
   precision.

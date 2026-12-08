@@ -31,6 +31,24 @@ test('the last unrevealed coordinate is distinct from fully revealed support', a
   await expect(inferredZeros).toHaveCount(0);
 });
 
+test('the chart explains when a measured dot is absent and when a batch repeats', async ({ page }) => {
+  await page.setViewportSize({ width: 380, height: 844 });
+  await page.goto('.');
+  const caption = page.locator('#work-chart-cap');
+  await expect(caption).toContainText('The chart omits measured dots when every support position is already known.');
+  await expect(caption).toContainText('Rerunning the same algorithm and hint count reuses the same 15 seeds.');
+  const chart = page.locator('section[aria-labelledby="curve-h"]');
+  await chart.getByRole('slider').press('End');
+  await expect(page.locator('#work-chart-desc')).toContainText('No support coordinates remain unknown');
+  await chart.locator('details summary').press('Enter');
+  const rows = chart.getByRole('row');
+  const finalCells = rows.last().getByRole('cell');
+  await expect(finalCells.nth(0)).toHaveText('11');
+  await expect(finalCells.nth(1)).toHaveText('53, 0');
+  await expect(finalCells.nth(4)).toHaveText('—');
+  await expect(finalCells.nth(5)).toHaveText('—');
+});
+
 test('the noisy-weight slider reports an information bound with explicit assumptions', async ({ page }) => {
   await page.goto('.');
   const noise = page.locator('#noise-slider');

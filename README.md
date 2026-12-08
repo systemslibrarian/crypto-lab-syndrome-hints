@@ -94,7 +94,8 @@ This demo makes that concrete:
    (Prange and Stern) versus hint count. The vertical gap compares the
    work estimates at the same number of hints; sliding right is the hint axis. Both fall to the polynomial floor
    once the support is known, with the **measured medians** of your runs overlaid
-   as dots (and an accessible data table of every value).
+   as dots when support remains unknown, with the same values in an accessible
+   data table. Rerunning a setting reuses the same 15 seeds.
 3. **Inspect the instance** — the real `H` (`40×64`) and syndrome `s` you just
    attacked; an optional hand-decode exercise lets you flip a candidate `e` and
    watch `H·e` get compared, bit for bit, against `s`. A valid candidate must
@@ -113,10 +114,9 @@ This demo makes that concrete:
    code length does not enter this bound. Illustrative, not a scaled model of
    the real schemes. McEliece's quoted Level-1 injected error has weight `t=64`;
    the [HQC team's 12 October 2026 specification, Table 8](https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf)
-   sets each HQC-1 sparse *secret vector* to `ω=67`, up from 66. Substitution
-   into the toy rule produces 64 versus 67 hints, but these weights have
-   different roles: HQC's decoder sees `x·r₂ − r₁·y + e`, not an error of weight
-   67. The browser result is not a real-scheme security ranking.
+   sets each HQC-1 sparse *secret vector* to `ω=67`, up from 66. HQC's decoder
+   handles the composite noise `x·r₂ − r₁·y + e`. The secret-vector weight
+   cannot supply the error weight for this toy rule or rank the schemes.
 6. **Reference** — the exact Prange and Stern work-factor formulas, the explicit
    hint-count-to-polynomial bound (`≈ w`), and the sources. See also
    [METHODOLOGY.md](METHODOLOGY.md) for the full claim → source → code → test → UI

@@ -33,6 +33,10 @@ test('the toy comparison announces its candidate verification and zero-iteration
   const comparison = page.locator('section[aria-labelledby="compare-h"]');
   await expect(comparison).toContainText('whether Prange verified the candidate');
   await expect(comparison).toContainText('Zero search iterations can still include a verification check.');
+  await expect(comparison).toContainText('that secret-vector weight cannot supply the error weight for this toy rule');
+  await expect(comparison).toContainText('The toy results cannot rank the two schemes.');
+  const faq = page.locator('.faq-item').filter({ hasText: 'Is HQC more hint-fragile than Classic McEliece?' });
+  await expect(faq).toContainText('This demo cannot determine which scheme is more sensitive to hints.');
   await expect(comparison.getByRole('status')).toHaveCount(2);
   for (const result of await comparison.getByRole('status').all()) {
     await expect(result).toBeEmpty();

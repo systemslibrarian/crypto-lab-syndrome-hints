@@ -686,7 +686,7 @@ function sectionAttack(): HTMLElement {
 function sectionCurve(): HTMLElement {
   const chartHost = el('figure', { class: 'chart-wrap', role: 'group', 'aria-label': 'Work-factor curves' });
   const chartCap = el('figcaption', { class: 'chart-cap', id: 'work-chart-cap' }, [
-    'Modelled total work (log₂ elementary operations) versus the number of revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. The model assumes a single target solution. A candidate that matches the syndrome and weight bound can differ from the planted error. Dots show the median work spent across a batch, including any seed that stopped without a verified candidate, and the vertical line marks the current hint count. The table shows the same values.',
+    'Modelled total work (log₂ elementary operations) versus the number of revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. The model assumes a single target solution. A candidate that matches the syndrome and weight bound can differ from the planted error. Dots show the median work spent across a batch, including any seed that stopped without a verified candidate, and the vertical line marks the current hint count. The chart omits measured dots when every support position is already known. Rerunning the same algorithm and hint count reuses the same 15 seeds. The table shows the same values.',
   ]);
   const chartDesc = el('p', { class: 'visually-hidden', id: 'work-chart-desc', role: 'status', 'aria-live': 'polite' });
   const dataBody = el('tbody');
@@ -955,9 +955,8 @@ function sectionCompare(): HTMLElement {
       el('code', {}, ['n']),
       ' and weights are quoted Level-1 facts from different constructions: McEliece’s injected error has t = 64; ',
       el('a', { href: 'https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf', target: '_blank', rel: 'noopener noreferrer' }, ['HQC-1’s 12 October 2026 specification, Table 8']),
-      ' gives the sparse secret vectors weight ω = 67. The toy weights are not scaled from them. Numerically the simplified bound would say 64 versus 67 informative support hints (three more for HQC), but it is ',
-      el('strong', {}, ['not a valid cross-scheme security comparison']),
-      ': HQC’s decoder sees a composite noise term, not an error of weight 67. The different structures and actual hint channels require the full analysis; the exaggerated toy gap only makes this one mechanism visible.',
+      ' gives the sparse secret vectors weight ω = 67. HQC’s decoder handles composite noise, so that secret-vector weight cannot supply the error weight for this toy rule. ',
+      el('strong', {}, ['The toy results cannot rank the two schemes.']),
     ]),
   ]);
 }
@@ -1074,11 +1073,7 @@ function sectionFaq(): HTMLElement {
     [
       'Is HQC more hint-fragile than Classic McEliece?',
       [
-        'Not by this demo’s model, at the Level-1 parameters quoted here. The bound implemented is ',
-        el('strong', {}, ['hints to polynomial = w']),
-        ', and the code length never enters it — so plugging the quoted McEliece error weight t = 64 and HQC-1 secret-vector weight ω = 67 into this toy rule gives three ',
-        el('em', {}, ['more']),
-        ' hints for HQC numerically. Those are different kinds of weight and do not rank their security: HQC’s effective decoding noise is composite. The two toys (w = 6 vs w = 3) show only that a lighter toy error needs fewer informative support hints. Hint-ISD’s full analysis reaches a broader conclusion, but this browser demo does not reproduce its estimator or attack the real parameter sets.',
+        'This demo cannot determine which scheme is more sensitive to hints. The toy rule counts revealed positions in the error being decoded. McEliece’s t = 64 describes its injected error. HQC-1’s ω = 67 describes each sparse secret vector, and its decoder handles composite noise. The two toys show only that a lighter toy error needs fewer informative support hints.',
       ],
     ],
     [
