@@ -58,7 +58,10 @@ for (const width of [1280, 380]) {
       entries.slice(1).map((row) => Array.from(row.querySelectorAll('td'), (cell) => Number(cell.classList.contains('one')))),
     );
     await expect(status).toContainText(`H·e = ${'0'.repeat(rows.length)}`);
+    const firstName = await bits.nth(0).getAttribute('aria-label');
     await bits.nth(0).press('Space');
+    await expect(bits.nth(0)).toHaveAccessibleName(firstName ?? 'Position 0');
+    await expect(bits.nth(0)).toHaveAccessibleName('Position 0');
     await expect(bits.nth(0)).toBeFocused();
     await expect(bits.nth(0)).toHaveAttribute('aria-pressed', 'true');
     await expect(status).toContainText(`H·e = ${rows.map((row) => row[0]).join('')}`);
@@ -71,8 +74,14 @@ for (const width of [1280, 380]) {
     await expect(status).toContainText('a valid solution');
     const pressed = await activity.locator('button.bit[aria-pressed=true]').count();
     await expect(activity.locator('button.bit.support')).toHaveCount(pressed);
+    const plantedBit = activity.locator('button.bit.support').first();
+    const plantedName = await plantedBit.getAttribute('aria-label');
+    await expect(plantedBit).toHaveAccessibleDescription('Set in the planted example.');
     await activity.getByRole('button', { name: 'Hide example highlights' }).press('Enter');
     await expect(activity.locator('button.bit.support')).toHaveCount(0);
+    const stillPressed = activity.getByRole('button', { name: plantedName ?? '', exact: true });
+    await expect(stillPressed).toHaveAttribute('aria-pressed', 'true');
+    await expect(stillPressed).not.toHaveAccessibleDescription('Set in the planted example.');
     await expect(activity.locator('button.bit[aria-pressed=true]')).toHaveCount(pressed);
     await activity.getByRole('button', { name: 'Clear', exact: true }).press('Enter');
     await expect(status).toContainText(`H·e = ${'0'.repeat(rows.length)}`);

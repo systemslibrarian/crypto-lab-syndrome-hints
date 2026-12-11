@@ -223,14 +223,17 @@ function sectionPrimer(): HTMLElement {
 
   const bits = Array.from(candidate, (_, i) => {
     const value = document.createTextNode('0');
-    const button = el('button', { type: 'button', class: 'bit' }, [
-      el('span', { class: 'idx' }, [String(i)]), value,
+    const button = el('button', { type: 'button', class: 'bit', 'aria-label': `Position ${i}` }, [
+      el('span', { class: 'idx' }, [String(i)]),
     ]);
     button.addEventListener('click', () => {
       candidate[i] = candidate[i] ? 0 : 1;
       refresh();
     });
-    bitRow.append(button);
+    bitRow.append(el('div', { class: 'candidate-cell' }, [
+      button,
+      el('span', { class: 'candidate-value', 'aria-hidden': 'true' }, [value]),
+    ]));
     return { button, value };
   });
 
@@ -242,11 +245,8 @@ function sectionPrimer(): HTMLElement {
       button.classList.toggle('set', bit === 1);
       button.classList.toggle('support', isSupport);
       button.setAttribute('aria-pressed', String(bit === 1));
-      // Keep the visible index and bit together in the accessible name.
-      button.setAttribute(
-        'aria-label',
-        `${i}${bit}: position ${i}, currently ${bit}${isSupport ? ', set in the planted example' : ''}`,
-      );
+      if (isSupport) button.setAttribute('aria-describedby', 'planted-example-position');
+      else button.removeAttribute('aria-describedby');
     });
     const he = matVec(MAIN.H, candidate);
     const match = he.every((x, i) => x === MAIN.s[i]);
@@ -315,8 +315,9 @@ function sectionPrimer(): HTMLElement {
         el('code', {}, ['H·e']),
         ' and compares it, bit for bit, against ',
         el('code', {}, ['s']),
-        `. A valid candidate must match the syndrome and have weight at most ${MAIN.w}. Loading the planted example fills the toggles with one solution. Hiding its highlights leaves your current candidate in place.`,
+        `. A pressed toggle is 1 and an unpressed toggle is 0. A valid candidate must match the syndrome and have weight at most ${MAIN.w}. Loading the planted example fills the toggles with one solution. Hiding its highlights leaves your current candidate in place.`,
       ]),
+      el('span', { id: 'planted-example-position', hidden: true }, ['Set in the planted example.']),
       bitRow,
       el('div', { class: 'btn-row' }, [clearBtn, revealBtn]),
       cmp,

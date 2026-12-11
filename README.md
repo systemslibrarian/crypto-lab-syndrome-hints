@@ -100,7 +100,7 @@ This demo makes that concrete:
    attacked; an optional hand-decode exercise lets you flip a candidate `e` and
    watch `H·e` get compared, bit for bit, against `s`. A valid candidate must
    match `s` and meet the weight bound. Loading the planted example fills the
-   toggles with one valid solution. Hiding the highlights keeps the current
+   toggles with one valid solution. Each toggle keeps its position name, with pressed for 1 and unpressed for 0. Hiding the highlights keeps the current
    candidate.
 4. **Approximate hints (model)** — the soft-decision recasting of a noisy
    Hamming-weight leak. The slider gives an information upper bound using

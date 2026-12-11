@@ -332,6 +332,20 @@ code,
   flex-wrap: wrap;
   gap: 0.3rem;
 }
+.candidate-cell {
+  display: grid;
+}
+.candidate-cell > * {
+  grid-area: 1 / 1;
+}
+.candidate-value {
+  z-index: 1;
+  place-self: center;
+  margin-top: 0.55rem;
+  color: var(--text);
+  font: 700 0.85rem var(--mono);
+  pointer-events: none;
+}
 .bit {
   min-width: 2rem;
   height: 2.2rem;
