@@ -499,11 +499,11 @@ function sectionAttack(): HTMLElement {
     if (solved && sample.recovered) {
       const sternParams = 'params' in withE.sample ? (withE.sample as { params: { p: number; l: number } }).params : null;
       result.append(
-        el('p', { class: 'readout-line mono' }, [`recovered e = ${bitstring(sample.recovered)}`]),
+        el('p', { class: 'readout-line mono' }, [`candidate e = ${bitstring(sample.recovered)}`]),
         el('p', { class: 'footnote' }, [
           `Residual instance the ${withE.hints} hint${withE.hints === 1 ? '' : 's'} left: length n=${sample.reduced.n}, weight w=${sample.reduced.w}.` +
             (sternParams && sternParams.p > 0 ? ` Stern used p=${sternParams.p}, ℓ=${sternParams.l}.` : ''),
-          ' This recovers the error vector e — not a decryption forgery.',
+          ' This candidate matches the syndrome and meets the weight bound. It may differ from the planted example.',
         ]),
       );
     } else {
@@ -1078,8 +1078,8 @@ function sectionFaq(): HTMLElement {
       ],
     ],
     [
-      'Does recovering e mean I can forge a ciphertext?',
-      ['No — and the demo says so throughout. Solving the syndrome instance recovers the ', el('strong', {}, ['error vector e']), '. A candidate can satisfy the syndrome and weight bound even when it differs from the planted error. Turning a candidate into a full key or decryption forgery is outside this exercise.'],
+      'What does a verified candidate establish?',
+      ['It supplies ', el('strong', {}, ['one error vector']), ' that matches the syndrome and meets the weight bound. A different vector can pass the same checks. This result verifies a solution for the displayed instance. Key recovery and ciphertext forgery are outside its scope.'],
     ],
     [
       'Why is the measured dot not exactly on the curve?',

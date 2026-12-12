@@ -23,6 +23,9 @@ test('the primer, matrix and chart describe the displayed instance', async ({ pa
   await expect(faq).toContainText('median of 15 runs');
   await expect(page.locator('#work-chart-cap')).toContainText('The model assumes a single target solution');
   await expect(page.locator('#work-chart-cap')).toContainText('can differ from the planted error');
+  const candidateFaq = page.locator('.faq-item').filter({ hasText: 'What does a verified candidate establish?' });
+  await expect(candidateFaq).toContainText('one error vector that matches the syndrome and meets the weight bound');
+  await expect(candidateFaq).toContainText('A different vector can pass the same checks.');
   await expect(page.getByText('stern_iters = C(n,w)', { exact: false }))
     .toHaveText('stern_iters = C(n,w) / [ C(⌊k/2⌋,p)·C(⌈k/2⌉,p)·C(r−ℓ,w−2p) ]');
   await expect(page.getByText(/The curves estimate expected work from one target solution/))
