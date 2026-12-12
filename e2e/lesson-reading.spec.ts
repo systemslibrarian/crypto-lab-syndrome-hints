@@ -23,6 +23,10 @@ test('the primer, matrix and chart describe the displayed instance', async ({ pa
   await expect(faq).toContainText('median of 15 runs');
   await expect(page.locator('#work-chart-cap')).toContainText('The model assumes a single target solution');
   await expect(page.locator('#work-chart-cap')).toContainText('can differ from the planted error');
+  await expect(page.getByText('stern_iters = C(n,w)', { exact: false }))
+    .toHaveText('stern_iters = C(n,w) / [ C(⌊k/2⌋,p)·C(⌈k/2⌉,p)·C(r−ℓ,w−2p) ]');
+  await expect(page.getByText(/The curves estimate expected work from one target solution/))
+    .toContainText('The dots report the median work spent over the sampled runs');
 
   await expect(page.getByRole('link', { name: 'NIST selection notice' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'ISO/IEC amendment' })).toBeVisible();

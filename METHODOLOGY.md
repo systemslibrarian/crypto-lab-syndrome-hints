@@ -32,7 +32,7 @@ reproduction of either paper's formal analysis.
 ## Real vs modelled vs quoted
 
 - **Executed.** The SDP instances, syndromes, and both ISD attacks (Prange and
-  Stern) run in the browser and every recovered `e` is verified against `H·e = s`.
+  Stern) run in the browser and each reported candidate is checked against `H·e = s` and the weight bound.
 - **Estimated.** The work-factor curves are closed-form models, calibrated to the
   real solvers' operation counts (see calibration below).
 - **Quoted.** Real McEliece/HQC parameters are cited facts; the browser attacks
@@ -46,13 +46,13 @@ reproduction of either paper's formal analysis.
 | Claim | Basis | Code | Test | UI |
 | --- | --- | --- | --- | --- |
 | `s = H·e` over F₂; each syndrome bit is a parity | definition | `sdp/gf2.ts` `matVec` | `gf2.test.ts`, `instance.test.ts` (Hamming KATs) | Primer card |
-| Prange recovers `e`, verified | Prange ISD | `sdp/isd.ts` `runAttack` | `isd.test.ts` | Attack panel |
+| Prange checks any returned candidate against the syndrome and weight bound | Prange ISD | `sdp/isd.ts` `runAttack` | `isd.test.ts` | Attack panel |
 | Stern is a genuine birthday/collision search, cheaper than Prange | Stern 1989 | `sdp/stern.ts` `runStern` | `stern.test.ts` (incl. Hamming KATs, Stern<Prange) | Attack panel + selector |
 | Only Prange & Stern are implemented (MMT/BJMM named) | scope | `sdp/stern.ts` `// [extension] point` | — | Explainer, FAQ, caveats |
 | Perfect hint shrinks the instance (shared reduction) | known-error-locations hint, ePrint 2021/279 (adapted) | `sdp/isd.ts` `reduceWithHints`/`reconstruct` | `adversarial.test.ts` (round-trip) | Hint slider |
 | Work slides exponential → polynomial; ≈ w hints to poly | this model | `sdp/workfactor.ts` `workCurve`, `hintsToPolynomial` | `workfactor.test.ts` | Curve card |
 | Stern model < Prange model, monotone in hints | cost model | `sdp/workfactor.ts` `sternWorkBits`/`prangeWorkBits` | `workfactor.test.ts` | Curve card |
-| Measured medians land near the modelled curves | calibration | `sdp/*` counters | `adversarial.test.ts` (calibration) | Chart dots + data table |
+| Sampled median work and modeled expected work use the same ledger | calibration | `sdp/*` counters | `adversarial.test.ts` (calibration) | Chart dots + data table |
 | Solvers are bounded-weight decoders, fail-closed on bad hints | correctness | `sdp/isd.ts`, `sdp/stern.ts` | `adversarial.test.ts` | — |
 | A lower-weight error falls to poly after fewer hints; code length does not enter the bound (mechanism, shown on toys) | error-weight mechanism | `sdp/schemes.ts`, `sdp/workfactor.ts` `hintsToPolynomial` | `workfactor.test.ts` | Compare card |
 | Quoted Level-1 weights are different quantities (McEliece injected error t = 64 vs HQC-1 secret-vector ω = 67); HQC secret-vector weight cannot supply the toy rule’s error weight | HQC specification 2026-10-12 Table 8 and this toy model | `sdp/schemes.ts` `realWeight` | `workfactor.test.ts` | Compare footnote, FAQ |
@@ -73,7 +73,7 @@ closed forms:
 
 ```
 prange_bits(n,r,w) = [log₂ C(n,w) − log₂ C(r,w)]  +  log₂(r²)
-stern_bits(n,r,w)  = min over (p,ℓ) of  iters(p,ℓ) + log₂(r² + |X| + |Y| + collisions),
+stern_bits(n,r,w)  = min over (p,ℓ) of  log₂(iters(p,ℓ)) + log₂(r² + |X| + |Y| + collisions),
                      never worse than the Prange fallback
 ```
 

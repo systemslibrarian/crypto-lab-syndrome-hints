@@ -609,7 +609,7 @@ function sectionAttack(): HTMLElement {
         el('code', {}, ['ℓ']),
         '-row window. It builds the X-side candidates, indexes them by their window projection, and ',
         el('strong', {}, ['meets in the middle']),
-        ' from the Y side — a birthday collision that discards most pairs cheaply, amortising the one Gaussian elimination over C(k/2, p)² candidates. That is why Stern needs far fewer permutations. ',
+        ' from the Y side — a birthday collision that discards most pairs cheaply, amortising the one Gaussian elimination across pairs from the two lists. If k is odd, the two halves have different sizes. ',
         el('span', { class: 'muted' }, ['(MMT and BJMM refine this middle step further; they are named here, not implemented.)']),
       ]),
     ]),
@@ -1008,7 +1008,7 @@ function sectionReference(): HTMLElement {
           el(
             'pre',
             { class: 'formula', tabindex: '0', role: 'region', 'aria-label': 'Stern iterations formula' },
-            [el('code', {}, ['stern_iters = C(n,w) / [ C(k/2,p)·C(k/2,p)·C(r−ℓ, w−2p) ]'])],
+            [el('code', {}, ['stern_iters = C(n,w) / [ C(⌊k/2⌋,p)·C(⌈k/2⌉,p)·C(r−ℓ,w−2p) ]'])],
           ),
           (() => {
             const sp = bestSternParams({ n: MAIN.n, r: MAIN.r, w: MAIN.w });
@@ -1017,8 +1017,8 @@ function sectionReference(): HTMLElement {
               el('code', {}, [bitsToWork(prangeWorkBits({ n: MAIN.n, r: MAIN.r, w: MAIN.w }))]),
               ' for Prange versus ',
               el('code', {}, [bitsToWork(sternWorkBits({ n: MAIN.n, r: MAIN.r, w: MAIN.w }))]),
-              ' for Stern — the gap you see on the chart. Both curves and the real solvers count the same elementary-operation ledger (row-combines, candidate tests, and Stern list entries), so the measured dots land near — not exactly on — the modelled curves. ',
-              el('span', { class: 'muted' }, ['(MMT and BJMM would lower the Stern line further; they are named, not implemented.)']),
+              ' for Stern — the gap you see on the chart. The curves estimate expected work from one target solution. The dots report the median work spent over the sampled runs, including runs that stopped without a verified candidate. Both use the elementary-operation ledger. ',
+              el('span', { class: 'muted' }, ['(MMT and BJMM are related refinements with their own cost models.)']),
             ]);
           })(),
         ]),
