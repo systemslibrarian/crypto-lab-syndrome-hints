@@ -150,9 +150,9 @@ gate at both desktop and phone widths.
 - **Over-trusting a single run.** One ISD run is a random draw around the expected
   work. Each measured dot is the median of 15 runs. The model curve gives an
   expected value, which can differ from the sample median.
-- **Confusing model with measurement.** The perfect-hint attack is executed; the
-  work-factor curve and the approximate-hint discount are transparent **models**,
-  labelled where shown.
+- **Confusing model with measurement.** The decoding trials use exact error
+  locations. The work-factor curve estimates decoding work. The noisy-weight
+  panel bounds mutual information about the weight and does not estimate decoding work.
 - **Assuming faults always help maximally.** The slider leaks *informative*
   (support) coordinates; faults that hit zeros help less. The `≈ w` bound is the
   best case.
@@ -161,9 +161,9 @@ gate at both desktop and phone widths.
 
 The lineage is live cryptographic-engineering concern: fault attacks (Cayrel et
 al., leaking syndrome entries over the integers) and template/power-analysis
-attacks against code-based KEM implementations (leaking error locations and
-subblock weights — the channel this demo runs) motivate constant-time decoders,
-fault-detection, and masking. Hint-ISD quantifies
+attacks against code-based KEM implementations motivate constant-time decoders,
+fault detection, and masking. The decoding trials use known error locations.
+The separate noisy-weight panel models uncertainty about a block weight. Hint-ISD quantifies
 how much a given amount of leakage is worth to an attacker — directly relevant to
 code-based systems. ISO/IEC standardized Classic McEliece in June 2026. NIST
 selected HQC for standardization in March 2025. [ISO/IEC amendment](https://www.iso.org/standard/86890.html) · [NIST selection](https://csrc.nist.gov/news/2025/hqc-announced-as-a-4th-round-selection).

@@ -77,6 +77,12 @@ test('the noisy-weight slider reports an information bound with explicit assumpt
   await expect(reading).toContainText('upper bound of about 2.8 bits');
 
   await expect(page.locator('[aria-labelledby=approx-h]')).toContainText('The bound does not predict decoding work');
+  const reference = page.locator('[aria-labelledby=ref-h]');
+  await reference.getByText('Sources', { exact: true }).click();
+  await expect(reference).toContainText('studies known error locations and exact subblock weights');
+  await expect(reference).toContainText('The separate noisy-weight slider bounds information about a weight and does not run a decoder.');
+  await expect(reference.getByRole('link', { name: 'CBCrypto proceedings' }))
+    .toHaveAttribute('href', 'https://doi.org/10.1007/978-3-030-98365-9_4');
   const { violations } = await new AxeBuilder({page}).include('[aria-labelledby=approx-h]').include('[aria-labelledby=curve-h]').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
   expect(violations).toEqual([]);
 });
