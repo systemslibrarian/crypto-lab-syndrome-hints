@@ -47,7 +47,7 @@ reproduction of either paper's formal analysis.
 | --- | --- | --- | --- | --- |
 | `s = H·e` over F₂; each syndrome bit is a parity | definition | `sdp/gf2.ts` `matVec` | `gf2.test.ts`, `instance.test.ts` (Hamming KATs) | Primer card |
 | Prange checks any returned candidate against the syndrome and weight bound | Prange ISD | `sdp/isd.ts` `runAttack` | `isd.test.ts` | Attack panel |
-| Stern is a genuine birthday/collision search, cheaper than Prange | Stern 1989 | `sdp/stern.ts` `runStern` | `stern.test.ts` (incl. Hamming KATs, Stern<Prange) | Attack panel + selector |
+| Stern uses a birthday/collision search. The chart compares its modelled work with Prange for the displayed instance and hint count | Stern 1989 | `sdp/stern.ts` `runStern` | `stern.test.ts` (incl. Hamming KATs, Stern<Prange) | Attack panel + selector |
 | Only Prange & Stern are implemented (MMT/BJMM named) | scope | `sdp/stern.ts` `// [extension] point` | — | Explainer, FAQ, caveats |
 | Perfect hint shrinks the instance (shared reduction) | known-error-locations hint, ePrint 2021/279 (adapted) | `sdp/isd.ts` `reduceWithHints`/`reconstruct` | `adversarial.test.ts` (round-trip) | Hint slider |
 | Work slides exponential → polynomial; ≈ w hints to poly | this model | `sdp/workfactor.ts` `workCurve`, `hintsToPolynomial` | `workfactor.test.ts` | Curve card |

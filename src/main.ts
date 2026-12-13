@@ -597,7 +597,7 @@ function sectionAttack(): HTMLElement {
     el('div', { class: 'prose' }, [
       el('p', {}, [
         el('strong', {}, ['Newcomer version:']),
-        ' Prange guesses which columns hold the error and, if it guesses wrong, throws the work away and re-randomises. Stern is a smarter, faster search — it reuses each expensive setup to test many candidate errors at once.',
+        ' Prange guesses which columns hold the error and, if it guesses wrong, throws the work away and re-randomises. Stern reuses each expensive setup to test many candidates. Compare the chart at the selected hint count to see which has lower modelled work, or whether the estimates agree.',
       ]),
       el('p', {}, [
         el('strong', {}, ['Expert version:']),

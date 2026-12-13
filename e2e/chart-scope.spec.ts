@@ -23,6 +23,9 @@ test('the last unrevealed coordinate is distinct from fully revealed support', a
   await slider.fill(String(max));
   await expect(meter).toContainText('SUPPORT FULLY REVEALED');
   await expect(status).toContainText('same modelled work');
+  const explanation = page.locator('details').filter({ has: page.getByText('How Stern differs from Prange (the mechanism)', { exact: true }) });
+  await explanation.locator('summary').click();
+  await expect(explanation).toContainText('or whether the estimates agree');
   await expect(status).toContainText('No support coordinates remain unknown');
   await expect(unknownBits).toHaveCount(0);
   await expect(inferredZeros).toHaveCount(64 - max);
