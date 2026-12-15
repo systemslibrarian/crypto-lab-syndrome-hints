@@ -23,6 +23,8 @@ test('the last unrevealed coordinate is distinct from fully revealed support', a
   await slider.fill(String(max));
   await expect(meter).toContainText('SUPPORT FULLY REVEALED');
   await expect(status).toContainText('same modelled work');
+  const faq = page.locator('.faq-item').filter({ hasText: 'Is Stern really different from Prange' });
+  await expect(faq).toContainText('The chart can show equal work estimates as hints accumulate.');
   const explanation = page.locator('details').filter({ has: page.getByText('How Stern differs from Prange (the mechanism)', { exact: true }) });
   await explanation.locator('summary').click();
   await expect(explanation).toContainText('or whether the estimates agree');

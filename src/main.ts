@@ -1067,7 +1067,7 @@ function sectionFaq(): HTMLElement {
     ],
     [
       'Is Stern really different from Prange, or a relabelled loop?',
-      ['Genuinely different. Stern brings H to systematic form, splits the information set in half, and runs a birthday/collision search for an error with p ones in each half and none in an ℓ-row window — meeting in the middle so one expensive elimination is reused across many candidates. That is why its work factor is visibly lower. MMT and BJMM refine the middle step further and are ', el('strong', {}, ['named, not implemented']), '.'],
+      ['Genuinely different. Stern brings H to systematic form, splits the information set in half, and runs a birthday/collision search for an error with p ones in each half and none in an ℓ-row window — meeting in the middle so one expensive elimination is reused across many candidates. Reusing that work can lower the estimate. The chart can show equal work estimates as hints accumulate. MMT and BJMM refine the middle step further and are ', el('strong', {}, ['named, not implemented']), '.'],
     ],
     [
       'Is HQC more hint-fragile than Classic McEliece?',
