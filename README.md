@@ -92,8 +92,8 @@ This demo makes that concrete:
    the median permutations, and the number of seeds that returned a candidate checked for both syndrome and weight. The median includes work spent on any seeds that stopped without a verified candidate.
 2. **Watch it collapse** — the headline chart: **two real work-factor curves**
    (Prange and Stern) versus hint count. The vertical gap compares the
-   work estimates at the same number of hints; sliding right is the hint axis. Both fall to the polynomial floor
-   once the support is known, with the **measured medians** of your runs overlaid
+   work estimates at the same number of hints; sliding right is the hint axis. At full support the curves meet the model’s elimination reference, while the
+   demo checks the known candidate with zero search iterations. The chart shows the **measured medians** of your runs overlaid
    as dots when support remains unknown, with the same values in an accessible
    data table. Rerunning a setting reuses the same 15 seeds.
 3. **Inspect the instance** — the real `H` (`40×64`) and syndrome `s` you just

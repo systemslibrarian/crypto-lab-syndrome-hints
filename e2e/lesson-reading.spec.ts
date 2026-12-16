@@ -22,6 +22,11 @@ test('the primer, matrix and chart describe the displayed instance', async ({ pa
   const faq = page.locator('.faq-item').filter({ hasText: 'Why is the measured dot not exactly on the curve?' });
   await expect(faq).toContainText('median of 15 runs');
   await expect(page.locator('#work-chart-cap')).toContainText('The model assumes a single target solution');
+  await expect(page.locator('#work-chart-cap')).toContainText('the floor is a reference value');
+  await expect(page.getByText(/Each permutation’s estimate includes elimination/)).toContainText(
+    'both candidate lists, and expected collision checks',
+  );
+
   await expect(page.locator('#work-chart-cap')).toContainText('can differ from the planted error');
   const candidateFaq = page.locator('.faq-item').filter({ hasText: 'What does a verified candidate establish?' });
   await expect(candidateFaq).toContainText('one error vector that matches the syndrome and meets the weight bound');

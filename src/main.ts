@@ -687,7 +687,7 @@ function sectionAttack(): HTMLElement {
 function sectionCurve(): HTMLElement {
   const chartHost = el('figure', { class: 'chart-wrap', role: 'group', 'aria-label': 'Work-factor curves' });
   const chartCap = el('figcaption', { class: 'chart-cap', id: 'work-chart-cap' }, [
-    'Modelled total work (log₂ elementary operations) versus the number of revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. The model assumes a single target solution. A candidate that matches the syndrome and weight bound can differ from the planted error. Dots show the median work spent across a batch, including any seed that stopped without a verified candidate, and the vertical line marks the current hint count. The chart omits measured dots when every support position is already known. Rerunning the same algorithm and hint count reuses the same 15 seeds. The table shows the same values.',
+    'Modelled total work (log₂ elementary operations) versus the number of revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. At complete support the floor is a reference value, not a measured elimination cost: there is no permutation search. The model assumes a single target solution. A candidate that matches the syndrome and weight bound can differ from the planted error. Dots show the median work spent across a batch, including any seed that stopped without a verified candidate, and the vertical line marks the current hint count. The chart omits measured dots when every support position is already known. Rerunning the same algorithm and hint count reuses the same 15 seeds. The table shows the same values.',
   ]);
   const chartDesc = el('p', { class: 'visually-hidden', id: 'work-chart-desc', role: 'status', 'aria-live': 'polite' });
   const dataBody = el('tbody');
@@ -999,11 +999,11 @@ function sectionReference(): HTMLElement {
             ` by one, and at w=0 the exponent is zero — polynomial time. The explicit bound is ${hintsToPolynomial(MAIN.w)} hints (= w).`,
           ]),
           el('p', {}, [
-            'Total work multiplies that by a per-permutation Gaussian-elimination cost (≈ r² row-combines, the ',
+            'Prange’s model multiplies its expected permutation count by the Gaussian-elimination allowance of r² work units per permutation. At complete support, the chart keeps that ',
             el('code', {}, [fmtBits(Math.log2(elimOps(MAIN.r)))]),
-            ' polynomial floor). Prange pays it once per single-candidate test; ',
+            ' model floor as a reference. The demo can then check the known candidate without searching or doing that elimination. ',
             el('strong', {}, ['Stern']),
-            ' amortises it over a birthday/collision search of the information set:',
+            ' models its own expected permutation count. Each permutation’s estimate includes elimination, both candidate lists, and expected collision checks:',
           ]),
           el(
             'pre',
@@ -1017,7 +1017,7 @@ function sectionReference(): HTMLElement {
               el('code', {}, [bitsToWork(prangeWorkBits({ n: MAIN.n, r: MAIN.r, w: MAIN.w }))]),
               ' for Prange versus ',
               el('code', {}, [bitsToWork(sternWorkBits({ n: MAIN.n, r: MAIN.r, w: MAIN.w }))]),
-              ' for Stern — the gap you see on the chart. The curves estimate expected work from one target solution. The dots report the median work spent over the sampled runs, including runs that stopped without a verified candidate. Both use the elementary-operation ledger. ',
+              ' for Stern — the gap you see on the chart. The curves estimate expected work from one target solution. The dots report the median work spent over the sampled runs, including runs that stopped without a verified candidate. The ledger combines row operations, list entries, and candidate checks as teaching work units. These are not individual bit operations. ',
               el('span', { class: 'muted' }, ['(MMT and BJMM are related refinements with their own cost models.)']),
             ]);
           })(),
