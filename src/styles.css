@@ -491,12 +491,16 @@ input[type="number"] {
 }
 
 /* --------------------------------------------------------- work meter ---- */
-/* The badge never shrinks, and its widest label — "BROKEN — polynomial time" —
-   is ~236px. On a one-line row that left the note a ~74px column at phone
-   width: narrower than the note's own longest word, so the note overflowed and
-   the document scrolled sideways (WCAG 1.4.10). Wrapping drops the note onto
-   its own full-width line once the two no longer fit side by side; its basis is
-   small enough that wider viewports keep the single row unchanged. */
+/* On a one-line row a wide badge left the note a column narrower than the
+   note's own longest word, so the note overflowed and the document scrolled
+   sideways (WCAG 1.4.10). Wrapping drops the note onto its own full-width line
+   once the two no longer fit side by side; its basis is small enough that wider
+   viewports keep the single row unchanged.
+   The badge itself must also be allowed to shrink: the sample-seed verdict
+   ("Verified candidate for the sample seed") is ~352px on one line in the mono
+   face, wider than the meter's content box at a 380px viewport. With
+   flex-shrink 0 it pushed the page 22px past the viewport, so it may now shrink
+   to the line and wrap its label between words. */
 .meter {
   display: flex;
   flex-wrap: wrap;
@@ -509,7 +513,9 @@ input[type="number"] {
   background: var(--panel-2);
 }
 .meter-badge {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
   font-family: var(--mono);
   font-weight: 700;
   font-size: 0.78rem;
