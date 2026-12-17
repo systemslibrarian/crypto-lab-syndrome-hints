@@ -68,7 +68,7 @@ export function drawChart(spec: ChartSpec): SVGElement {
   root.append(text((W + PAD_L) / 2, H - 6, spec.xLabel, 'middle'));
   // y-axis title, rotated to read up the left margin so it can't collide with
   // the top tick label.
-  const yTitle = text(0, 0, 'log₂ operations', 'middle');
+  const yTitle = text(0, 0, 'log₂ work units', 'middle');
   yTitle.setAttribute('transform', `translate(13, ${(PAD_T + (H - PAD_B)) / 2}) rotate(-90)`);
   yTitle.setAttribute('x', '0');
   yTitle.setAttribute('y', '0');

@@ -40,9 +40,12 @@ test('the chart explains when a measured dot is absent and when a batch repeats'
   await page.setViewportSize({ width: 380, height: 844 });
   await page.goto('.');
   const caption = page.locator('#work-chart-cap');
+  await expect(caption).toContainText('log₂ of teaching work units');
+  await expect(caption).toContainText('They do not count individual bit operations.');
   await expect(caption).toContainText('The chart omits measured dots when every support position is already known.');
   await expect(caption).toContainText('Rerunning the same algorithm and hint count reuses the same 15 seeds.');
   const chart = page.locator('section[aria-labelledby="curve-h"]');
+  await expect(chart.locator('svg text').filter({ hasText: 'log₂ work units' })).toBeVisible();
   await chart.getByRole('slider').press('End');
   await expect(page.locator('#work-chart-desc')).toContainText('No support coordinates remain unknown');
   await chart.locator('details summary').press('Enter');
@@ -50,6 +53,10 @@ test('the chart explains when a measured dot is absent and when a batch repeats'
   const finalCells = rows.last().getByRole('cell');
   await expect(finalCells.nth(0)).toHaveText('11');
   await expect(finalCells.nth(1)).toHaveText('53, 0');
+  // The model's displayed floor is log2(40 × 40), rounded to one decimal.
+  const floor = Math.log2(40 ** 2).toFixed(1);
+  await expect(finalCells.nth(2)).toHaveText(floor);
+  await expect(finalCells.nth(3)).toHaveText(floor);
   await expect(finalCells.nth(4)).toHaveText('—');
   await expect(finalCells.nth(5)).toHaveText('—');
 });

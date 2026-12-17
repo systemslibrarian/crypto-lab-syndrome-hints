@@ -395,7 +395,7 @@ function sectionAttack(): HTMLElement {
     el('caption', { class: 'visually-hidden' }, [
       'Every attack you run, newest first: algorithm, hints, residual instance, median work over ' +
         TRIALS +
-        ' seeds with a p10–p90 spread, median permutations, and the number of seeds with a verified candidate.',
+        ' seeds with a p10–p90 spread, median permutations, and the number of seeds with a verified candidate. Work and its spread are logarithms base two of teaching work units.',
     ]),
     el('thead', {}, [
       el('tr', {}, [
@@ -403,8 +403,8 @@ function sectionAttack(): HTMLElement {
         el('th', { scope: 'col' }, ['Algorithm']),
         el('th', { scope: 'col' }, ['Hints']),
         el('th', { scope: 'col' }, ['Residual (n, w)']),
-        el('th', { scope: 'col' }, ['Median work']),
-        el('th', { scope: 'col' }, ['p10–p90']),
+        el('th', { scope: 'col' }, ['Median log₂ work']),
+        el('th', { scope: 'col' }, ['Log₂ work p10–p90']),
         el('th', { scope: 'col' }, ['Median perms']),
         el('th', { scope: 'col' }, ['Verified']),
       ]),
@@ -427,7 +427,7 @@ function sectionAttack(): HTMLElement {
           el('td', {}, [ALGO_LABEL[r.algo]]),
           el('td', { class: 'mono' }, [String(r.hints)]),
           el('td', { class: 'mono' }, [`(${r.residualN}, ${r.residualW})`]),
-          el('td', { class: 'mono' }, [fmtBits(r.medianBits)]),
+          el('td', { class: 'mono' }, [r.medianBits.toFixed(1)]),
           el('td', { class: 'mono' }, [`${r.p10Bits.toFixed(1)}–${r.p90Bits.toFixed(1)}`]),
           el('td', { class: 'mono' }, [r.medianIters.toLocaleString()]),
           el('td', {}, [
@@ -485,7 +485,7 @@ function sectionAttack(): HTMLElement {
             el('span', { class: 'run-line' }, [
               el('strong', {}, [ALGO_LABEL[r.algo]]),
               document.createTextNode(
-                `: median ${fmtBits(r.medianBits)} (p10–p90 ${r.p10Bits.toFixed(1)}–${r.p90Bits.toFixed(1)}), ` +
+                `: median log₂ work ${r.medianBits.toFixed(1)} (p10–p90 ${r.p10Bits.toFixed(1)}–${r.p90Bits.toFixed(1)}), ` +
                   `${r.medianIters.toLocaleString()} median permutations over ${r.trials} seeds. `,
               ),
               el('span', { class: r.verifiedTrials === r.trials ? 'cmp-pass' : 'cmp-fail' }, [
@@ -522,7 +522,7 @@ function sectionAttack(): HTMLElement {
     readout.append(
       el('strong', {}, [`${s.hints} of ${MAIN.w} perfect hints`]),
       document.createTextNode(
-        ` — residual weight ${cur.w}. Modelled total work: Prange ${bitsToWork(cur.prangeBits)}, Stern ${bitsToWork(cur.sternBits)} elementary ops.`,
+        ` — residual weight ${cur.w}. Modelled total work: Prange ${bitsToWork(cur.prangeBits)}, Stern ${bitsToWork(cur.sternBits)} teaching work units.`,
       ),
     );
 
@@ -687,7 +687,7 @@ function sectionAttack(): HTMLElement {
 function sectionCurve(): HTMLElement {
   const chartHost = el('figure', { class: 'chart-wrap', role: 'group', 'aria-label': 'Work-factor curves' });
   const chartCap = el('figcaption', { class: 'chart-cap', id: 'work-chart-cap' }, [
-    'Modelled total work (log₂ elementary operations) versus the number of revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. At complete support the floor is a reference value, not a measured elimination cost: there is no permutation search. The model assumes a single target solution. A candidate that matches the syndrome and weight bound can differ from the planted error. Dots show the median work spent across a batch, including any seed that stopped without a verified candidate, and the vertical line marks the current hint count. The chart omits measured dots when every support position is already known. Rerunning the same algorithm and hint count reuses the same 15 seeds. The table shows the same values.',
+    'The vertical axis is log₂ of teaching work units. These units combine row operations, list entries and candidate checks. They do not count individual bit operations. The horizontal axis counts revealed support positions. Follow the legend to identify the two model curves. The dashed line marks the model’s floor. At complete support the floor is a reference value, not a measured elimination cost: there is no permutation search. The model assumes a single target solution. A candidate that matches the syndrome and weight bound can differ from the planted error. Dots show the median work spent across a batch, including any seed that stopped without a verified candidate, and the vertical line marks the current hint count. The chart omits measured dots when every support position is already known. Rerunning the same algorithm and hint count reuses the same 15 seeds. The table shows the same values.',
   ]);
   const chartDesc = el('p', { class: 'visually-hidden', id: 'work-chart-desc', role: 'status', 'aria-live': 'polite' });
   const dataBody = el('tbody');
@@ -746,19 +746,19 @@ function sectionCurve(): HTMLElement {
       ? 'No support coordinates remain unknown.'
       : cur.w === 1 ? '1 support coordinate remains unknown.' : `${cur.w} support coordinates remain unknown.`;
     chartDesc.textContent =
-      `At ${s.hints} of ${MAIN.w} hints, modelled total work is ${fmtBits(cur.prangeBits)} for Prange and ${fmtBits(cur.sternBits)} for Stern. ${comparison} ${support}`;
+      `At ${s.hints} of ${MAIN.w} hints, modelled log₂ work is ${cur.prangeBits.toFixed(1)} for Prange and ${cur.sternBits.toFixed(1)} for Stern. ${comparison} ${support}`;
   }
   subscribe(update);
 
   const dataTable = el('details', { class: 'chart-data' }, [
-    el('summary', {}, ['Chart data (model bits per hint, plus your measured medians)']),
+    el('summary', {}, ['Chart data (log₂ work units by hint count)']),
     el(
       'div',
       { class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': 'Chart data table' },
       [
       el('table', { class: 'readout' }, [
         el('caption', { class: 'visually-hidden' }, [
-          'Modelled total work in bits for Prange and Stern at each hint count, and the median measured work from any runs you launched.',
+          'Prange and Stern work estimates and observed medians by hint count. Values are logarithms base two of teaching work units.',
         ]),
         el('thead', {}, [
           el('tr', {}, [
@@ -980,7 +980,7 @@ function sectionReference(): HTMLElement {
             el('code', {}, ['r']),
             ' chosen columns is ',
             el('code', {}, ['C(n,w) / C(r,w)']),
-            ', so the guessing work in bits is:',
+            ', so the base-two logarithm of the expected permutation count is:',
           ]),
           // Same WCAG 2.1.1 reason as the tables: .formula scrolls sideways
           // at 380px and holds nothing focusable.
@@ -991,7 +991,7 @@ function sectionReference(): HTMLElement {
           ),
           el('p', {}, [
             `For this demo's instance (n=${MAIN.n}, r=${MAIN.r}, w=${MAIN.w}) that is `,
-            el('code', {}, [fmtBits(noHintExp)]),
+            el('code', {}, [noHintExp.toFixed(1)]),
             ' with no hints. Each perfect support hint drops both ',
             el('code', {}, ['n']),
             ' and ',
@@ -1000,7 +1000,7 @@ function sectionReference(): HTMLElement {
           ]),
           el('p', {}, [
             'Prange’s model multiplies its expected permutation count by the Gaussian-elimination allowance of r² work units per permutation. At complete support, the chart keeps that ',
-            el('code', {}, [fmtBits(Math.log2(elimOps(MAIN.r)))]),
+            el('code', {}, [`${elimOps(MAIN.r).toLocaleString()} work units`]),
             ' model floor as a reference. The demo can then check the known candidate without searching or doing that elimination. ',
             el('strong', {}, ['Stern']),
             ' models its own expected permutation count. Each permutation’s estimate includes elimination, both candidate lists, and expected collision checks:',
