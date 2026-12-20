@@ -179,7 +179,7 @@ function sectionIntro(): HTMLElement {
     el('p', { class: 'eyebrow' }, ['Start here']),
     el('h2', { id: 'intro-h' }, ['What is this, and why should you care?']),
     el('p', { class: 'lede' }, [
-      'Classic McEliece and HQC are code-based key-encapsulation mechanisms. Quantum computers already exist. These designs aim to protect keys even if future machines can compromise deployed RSA keys. This lab explores a related mathematical problem: given a parity-check matrix and a syndrome, find a low-weight vector that satisfies them. This is called ',
+      'Classic McEliece and HQC are code-based key-encapsulation mechanisms. Quantum computers already exist. Even a fault-tolerant machine can be too small or slow for Q-Day, when a quantum computer could break a system like RSA at real key sizes. These designs aim to protect keys even then. This lab explores a related mathematical problem: given a parity-check matrix and a syndrome, find a low-weight vector that satisfies them. This is called ',
       el('strong', {}, ['syndrome decoding']),
       '. The measurements here use small classroom matrices.',
     ]),
