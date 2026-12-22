@@ -1,0 +1,59 @@
+{
+  "checkedUtc": "2026-12-22T14:43:46+00:00",
+  "scope": "Bibliographic DOI, author, year and page checks for the Further reading list, through the OpenAlex works API. The full texts were not opened. The ePrint abstract pages of 2021/279 and 2012/026 were opened. No change to cryptographic code, test vectors or existing research claims.",
+  "records": [
+    {
+      "catalogId": "CL9682",
+      "doi": "10.1007/978-3-030-98365-9_4",
+      "openalexId": "https://openalex.org/W3202322174",
+      "openalexDoi": "https://doi.org/10.1007/978-3-030-98365-9_4",
+      "title": "Information-Set Decoding with Hints",
+      "authors": [
+        "Anna-Lena Trautmann",
+        "Sven Puchinger",
+        "Julian Renner",
+        "Thomas Schamberger",
+        "Antonia Wachter-Zeh"
+      ],
+      "year": "2022",
+      "source": "Lecture notes in computer science",
+      "pages": "60–83",
+      "openalexSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-98365-9_4",
+      "note": "OpenAlex lists the first author as Anna-Lena Trautmann; the catalog record and this lab cite her as A.-L. Horlemann. The ePrint abstract page https://eprint.iacr.org/2021/279 was opened: same title and authors (Horlemann first), and its abstract names known error locations as one class of hints that reduce the length, dimension or error weight of the problem. The PDF itself returned a challenge page."
+    },
+    {
+      "catalogId": "CL17265",
+      "doi": "10.1007/3-540-45961-8_25",
+      "openalexId": "https://openalex.org/W1510132879",
+      "openalexDoi": "https://doi.org/10.1007/3-540-45961-8_25",
+      "title": "An Observation on the Security of McEliece’s Public-Key Cryptosystem",
+      "authors": [
+        "P. J. Lee",
+        "Ernest F. Brickell"
+      ],
+      "year": "1988",
+      "source": "Lecture notes in computer science",
+      "pages": "275–280",
+      "openalexSource": "https://api.openalex.org/works/doi:10.1007/3-540-45961-8_25",
+      "note": "No open copy could be opened from this environment."
+    },
+    {
+      "catalogId": "CL9723",
+      "doi": "10.1007/978-3-642-29011-4_31",
+      "openalexId": "https://openalex.org/W72398006",
+      "openalexDoi": "https://doi.org/10.1007/978-3-642-29011-4_31",
+      "title": "Decoding Random Binary Linear Codes in 2 n/20: How 1 + 1 = 0 Improves Information Set Decoding",
+      "authors": [
+        "Anja Becker",
+        "Antoine Joux",
+        "Alexander May",
+        "Alexander Meurer"
+      ],
+      "year": "2012",
+      "source": "Lecture notes in computer science",
+      "pages": "520–536",
+      "openalexSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-29011-4_31",
+      "note": "The ePrint abstract page https://eprint.iacr.org/2012/026 was opened: same title and authors; it says this is the full version of the EUROCRYPT 2012 paper and proposes an information set decoding algorithm with running time 2^(0.0494n). The PDF itself returned a challenge page."
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import {
   hintsToPolynomial,
 } from './sdp/workfactor';
 import { SCHEMES, schemeContrast } from './sdp/schemes';
+import { mountSyndromeHintsChallenge } from './student-challenge';
 
 // ---------------------------------------------------------------------------
 // The single interactive SDP instance the main panels attack. Sized at the
@@ -1131,6 +1132,24 @@ function main() {
 }
 
 main();
+
+/** The Challenge panel stands after <main>, before Further reading and the footer. */
+function openChallenge(): void {
+  const challenge = document.getElementById('challenge');
+  if (!challenge) return;
+  mountSyndromeHintsChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used the two other names.
+  const followLink = (): void => {
+    if (!['#challenge', '#student-adversary', '#attack-challenge'].includes(location.hash)) return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  followLink();
+  window.addEventListener('hashchange', followLink);
+}
+
+openChallenge();
 
 // Render the parity-check matrix as a compact table (inside a scroll region).
 function renderMatrix(inst: Instance): HTMLElement {

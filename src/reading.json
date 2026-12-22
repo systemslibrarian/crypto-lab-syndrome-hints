@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Information-set decoding with hints",
+    "citation": "A.-L. Horlemann, S. Puchinger, J. Renner, T. Schamberger, A. Wachter-Zeh. Information-Set Decoding with Hints. Code-Based Cryptography (CBCrypto 2021), Lecture Notes in Computer Science, pp. 60–83, Springer, 2022.",
+    "doi": "10.1007/978-3-030-98365-9_4",
+    "catalogId": "CL9682",
+    "checkedUtc": "2026-12-22",
+    "note": "The lab’s source for hints that reveal error positions, the hint model of the slider and of the Challenge."
+  },
+  {
+    "label": "Information-set decoding against McEliece",
+    "citation": "P. J. Lee, E. F. Brickell. An Observation on the Security of McEliece’s Public-Key Cryptosystem. Advances in Cryptology — EUROCRYPT ’88, Lecture Notes in Computer Science, pp. 275–280, Springer, 1988.",
+    "doi": "10.1007/3-540-45961-8_25",
+    "catalogId": "CL17265",
+    "checkedUtc": "2026-12-22",
+    "note": "Its abstract describes picking positions at random in the hope that none is in error, and a generalised version that lowers the work: the guess that Prange’s solver and the Challenge repeat."
+  },
+  {
+    "label": "A later refinement: BJMM",
+    "citation": "A. Becker, A. Joux, A. May, A. Meurer. Decoding Random Binary Linear Codes in 2^(n/20): How 1 + 1 = 0 Improves Information Set Decoding. Advances in Cryptology — EUROCRYPT 2012, Lecture Notes in Computer Science, pp. 520–536, Springer, 2012.",
+    "doi": "10.1007/978-3-642-29011-4_31",
+    "catalogId": "CL9723",
+    "checkedUtc": "2026-12-22",
+    "note": "The BJMM refinement of information-set decoding, which the page names but does not implement."
+  }
+]

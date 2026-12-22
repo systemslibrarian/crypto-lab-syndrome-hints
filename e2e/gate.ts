@@ -117,7 +117,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // budget instead of pointing at the state it could not reach.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  await page.addInitScript((t) => {
+    // The Challenge runs Python in a sandboxed frame, which has no storage of its own.
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -467,7 +471,9 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // curve" ships `open` while the other three ship closed. Toggling each in
   // turn scans the configuration a visitor actually arrives at plus its
   // opposite — which is what forcing them all open at once destroys.
-  const others = page.locator('details:not(.hand-decode)');
+  // The exhibits' disclosures, inside <main>. The Challenge after <main> has its own,
+  // driven at the end.
+  const others = page.locator('main details:not(.hand-decode)');
   const otherCount = await others.count();
   expect(otherCount, 'every disclosure other than the hand-decode one').toBe(4);
   for (let i = 0; i < otherCount; i++) {
@@ -484,4 +490,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
     }
     await item.locator('summary').click();
   }
+
+  // ── The Challenge: every folded part open, once with a finished batch and
+  //    once with a run that stopped on an error ─────────────────────────────
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await expect(page.locator('#challenge details:not([open])')).toHaveCount(0);
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scan(page, `${theme} / Challenge result`);
+  await page.locator('#student-code').fill('def recover(oracle) -> str:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scan(page, `${theme} / Challenge error`);
 }

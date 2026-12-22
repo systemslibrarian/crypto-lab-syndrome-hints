@@ -80,6 +80,11 @@ This demo makes that concrete:
   establish that the candidate is the planted vector. A solver can also stop
   without a verified candidate. The exercise demonstrates syndrome decoding
   on the displayed instance.
+- **A Challenge for students.** After the exhibits, students write the attack
+  themselves in Python: their program asks for leaked error positions one at a
+  time, runs its own information-set decoding, and must find an error vector with
+  `H·e = s` and weight at most `w` using at most 18 hints. See
+  [Challenge](#challenge-decode-with-as-few-hints-as-you-can).
 
 ## Exhibits
 
@@ -121,6 +126,62 @@ This demo makes that concrete:
    hint-count-to-polynomial bound (`≈ w`), and the sources. See also
    [METHODOLOGY.md](METHODOLOGY.md) for the full claim → source → code → test → UI
    trace.
+7. **Challenge** — write the decoder yourself in Python, ask for as few perfect
+   hints as you can, and measure how often your program wins fresh games. It
+   stands after the exhibits, before Further reading.
+
+## Challenge: decode with as few hints as you can
+
+The **Challenge** panel (link: `#challenge`; the older names `#student-adversary`
+and `#attack-challenge` open it too) runs a student's own Python program in the
+page, in a worker, against fresh games. Level **Advanced**, kind **Recover**.
+
+- **Every game** makes a new instance of the kind that the lab's `makeInstance`
+  (`src/sdp/instance.ts`) makes: a random parity-check matrix `H` with `r = 100`
+  rows and `n = 200` columns, a planted error `e` with exactly `w = 22` ones, and
+  `s = H·e` from the lab's own `matVec`. The bits come from the browser's
+  cryptographic random generator, not from `makeInstance`'s 32-bit seed: every
+  entry of `H` shows one bit of that seed's mulberry32 stream, so a program could
+  search the 2^32 seeds in JavaScript (Pyodide can run it) for the one that
+  reproduces `H` and rebuild `e` without a hint. The size is larger than the page's example (n = 64) so that a search
+  without hints almost never finishes within the 4-second limit per game: plain
+  guessing needs about 15 million guesses, and a collision search in the style
+  of Stern (two error positions in each half, 10 collision bits) still needs
+  about 20,000 rounds, which took several minutes in a CPython test.
+- **The program receives** `oracle.info()` (free, at most 4 calls): `n`, `k`, `r`,
+  `w`, `max_hints`, `H` as 100 texts of 200 characters `0`/`1`, and `s` as one
+  text. `oracle.hint()` (at most 18 per game) returns one position where `e` has
+  a 1, in a fresh random order, never the same position twice.
+- **It returns** `def recover(oracle) -> str`: one text of exactly 200 characters
+  `0`/`1`, character `j` being position `j`.
+- **A game is won** when `H·e = s` and the weight is at most 22, judged with the
+  lab's own `matVec` and `weight` (`src/sdp/gf2.ts`). Any vector that passes both
+  checks counts, also one that is not the planted vector; on these sizes another
+  one exists in about 1 game in 10. The result title says how many hints were
+  used. A 19th hint, a fifth `info()` call, an argument, or a malformed answer
+  ends the run as an error, never as a win. `oracle.hint()`, `oracle.hint(None)`
+  and `oracle.hint([])` all count as a call with no argument, on the page and in
+  the kit alike.
+- **The idea.** After `h` hints, one information-set guess holds every unknown
+  error position with chance `C(r, w − h) / C(n − h, w − h)`: about 1 in 15
+  million with no hints, 1 in 21.5 with 17 hints and 1 in 11.3 with 18.
+- **Predicted results** (10 games): the worked solution asks for hints until
+  the chance that all 150 of its guesses fail is below 1 in 100,000, which here
+  takes 18 hints, and wins **10 of 10**; the starter returns the all-zero vector and wins
+  **0**; the control — the same solution without the hints and with the same
+  150 guesses — wins **0** (about 1 game in 100,000).
+  Any decoder counts: with all 18 hints, a meet-in-the-middle search over pairs
+  of the remaining columns also finds the last 4 positions at once, but with
+  fewer hints it grows far faster than information-set decoding. The worked
+  explanation says so.
+- **The Python kit** (`python/`, downloadable from the page as
+  `syndrome-hints-python-kit.zip`) plays the same game with the standard library
+  only: `python3 run_game.py starters/decode_with_hints.py`. It has the starter,
+  the worked solution, an independent `oracle.py`, a fixture computed with numpy
+  and exact binomials, and its own tests.
+- The game lives in `src/challenge/syndrome-decoding.ts`, its tests in
+  `src/challenge/syndrome-decoding.test.ts`, the panel in
+  `src/student-challenge.ts`, and the browser tests in `e2e/challenge.spec.ts`.
 
 ## When to Use It
 
@@ -173,10 +234,13 @@ selected HQC for standardization in March 2025. [ISO/IEC amendment](https://www.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # Vitest unit tests + spec KATs
-npm run build      # tsc --noEmit && vite build
-npm run test:a11y  # browser claims + axe-core WCAG gate, dark theme at two widths
+npm test           # Python kit tests, then Vitest unit tests + spec KATs
+npm run build      # reading check, tsc --noEmit, maintenance controls, vite build
+npm run test:a11y  # browser claims, the Challenge + axe-core WCAG gate, dark theme at two widths
+npm run test:challenge-mutations  # every deliberate mistake in the Challenge game must be caught
 ```
+
+The Python kit runs on its own too: `cd python && python3 run_game.py starters/decode_with_hints.py`.
 
 ## Related Demos
 
@@ -187,8 +251,9 @@ npm run test:a11y  # browser claims + axe-core WCAG gate, dark theme at two widt
 
 ## Build & Verify
 
-- **Unit tests:** 62 Vitest tests across `src/sdp/*.test.ts`, run in CI before every
-  deploy. This includes **16 spec known-answer tests** for the [7,4] Hamming code:
+- **Unit tests:** 72 Vitest tests, run in CI before every deploy: 63 across
+  `src/sdp/*.test.ts` and `src/ui/format.test.ts`, and 9 for the Challenge game in
+  `src/challenge/syndrome-decoding.test.ts`. This includes **16 spec known-answer tests** for the [7,4] Hamming code:
   9 syndrome KATs (`src/sdp/instance.test.ts`) — every single-bit error has syndrome
   equal to its position's binary value, plus zero-syndrome and XOR-linearity — and
   **7 Stern decoding KATs** (`src/sdp/stern.test.ts`), where Stern recovers each
@@ -216,7 +281,16 @@ npm run test:a11y  # browser claims + axe-core WCAG gate, dark theme at two widt
   WCAG 2.1 A/AA violations in the supported **dark** theme at desktop and phone
   widths; it drives every panel into its post-interaction state (both solvers,
   the run table, the attacker/planted views,
-  all details) first. The GitHub Pages deploy is blocked on any violation.
+  all details, and the Challenge after a finished batch and after an error) first.
+  The GitHub Pages deploy is blocked on any violation.
+- **Challenge:** `npm test` also runs the 11 tests of the Python kit
+  (`python/tests/test_kit.py`), which reproduce the numpy fixture and check every
+  rule of the kit's own game. `e2e/challenge.spec.ts` (14 browser tests, part of
+  `npm run test:a11y`) runs the starter, the worked solution and the control in
+  the page, and every misuse. `npm run test:challenge-mutations` applies 45
+  deliberate mistakes to `src/challenge/syndrome-decoding.ts`, one at a time, and
+  requires the named test to fail for each; the result is kept in
+  `mutation-evidence-challenge.json`.
 
 ## Performance
 
@@ -226,6 +300,18 @@ a candidate. Other low-weight solutions can exist. The work model assumes one
 solution. Both real solvers finish in a few
 milliseconds on a desktop browser. All computation is in the browser — no
 backend, no network calls.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Information-set decoding with hints.** A.-L. Horlemann, S. Puchinger, J. Renner, T. Schamberger, A. Wachter-Zeh. Information-Set Decoding with Hints. Code-Based Cryptography (CBCrypto 2021), Lecture Notes in Computer Science, pp. 60–83, Springer, 2022. [doi:10.1007/978-3-030-98365-9_4](https://doi.org/10.1007/978-3-030-98365-9_4). The lab’s source for hints that reveal error positions, the hint model of the slider and of the Challenge.
+- **Information-set decoding against McEliece.** P. J. Lee, E. F. Brickell. An Observation on the Security of McEliece’s Public-Key Cryptosystem. Advances in Cryptology — EUROCRYPT ’88, Lecture Notes in Computer Science, pp. 275–280, Springer, 1988. [doi:10.1007/3-540-45961-8_25](https://doi.org/10.1007/3-540-45961-8_25). Its abstract describes picking positions at random in the hope that none is in error, and a generalised version that lowers the work: the guess that Prange’s solver and the Challenge repeat.
+- **A later refinement: BJMM.** A. Becker, A. Joux, A. May, A. Meurer. Decoding Random Binary Linear Codes in 2^(n/20): How 1 + 1 = 0 Improves Information Set Decoding. Advances in Cryptology — EUROCRYPT 2012, Lecture Notes in Computer Science, pp. 520–536, Springer, 2012. [doi:10.1007/978-3-642-29011-4_31](https://doi.org/10.1007/978-3-642-29011-4_31). The BJMM refinement of information-set decoding, which the page names but does not implement.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records the bibliographic checks. The sources cited elsewhere in this README and on the page are unchanged.
 
 ---
 

@@ -1,0 +1,280 @@
+{
+  "recordedAt": "2026-12-22T17:06:05.139Z",
+  "testFile": "src/challenge/syndrome-decoding.test.ts",
+  "sourceSha256": "8461591b27a21e7226a63bd4b53ae8b98c8520f6343bdf566467f39cf33e31a4",
+  "baselineArtifactSha256": "f99d9f56da85c83554578f5cad05c6191092019f1f807f7f40e8a561be1d7dbd",
+  "restoredArtifactSha256": "f99d9f56da85c83554578f5cad05c6191092019f1f807f7f40e8a561be1d7dbd",
+  "mutations": [
+    {
+      "name": "a longer code than the page says",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "0797f750ee7fa25895f0e48e66904f5e4ef1b2568e4a5ef07594de3e52a039fd",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "a larger dimension than the page says",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "3fa599f565740b871085c6e6d1575704a0f60ed3bdc7c50abf78b7c7cc81e62c",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "a heavier error than the page says",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "7184ecffe39d6949cf76e41648572d7191d96154ed3d282b47f5d07727673633",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "one more hint than the page says",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "856b2531dd9bd49718dfcd822d06690b5cd0e31b5d69886b4e4a095ed8b0beff",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "one more free info call than the page says",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "02f7368d78c85a14414d1e9a920d05c61756757779d45d0ee500eeb2a3da54e9",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "the hint budget is not enforced",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "e3b0275600a2af97ee80b6c536bc5b5888252f633ab4d4f33d4021e027eb35a7",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "the info limit is not enforced",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "59519275abe65c0a8e05b549fd9f17891935ece3ebf94b5e73cbfbb0bd65fc8a",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "hints are not counted",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "89fcf62c3bffc3045fc070b292ec95eb8fa40f256f5c8609936dab89480c34fe",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "info() also shows the planted error",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "234398ee866af7f8141b0a982bd228700786db720e5f5cb22583ff877c8b84dc",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "info() states the wrong weight",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "7518ea122aaf645624032f343c245fb6759f764a6e4e94437172b0d6bc0bc3e7",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "info() states the wrong hint budget",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "2419f7922a1dc70048f40b5e417a2c65b24c8ced2fcb3ab1f33d3d96175c73bf",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "info() states the wrong number of rows",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "ad2a897c62f7202fc6439b893d9bd37a7e11cddbd54f7ccc5ba5c9ecc81a1c72",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "texts are written with the positions backwards",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "765e2251d4db339dac0b0b9e3da3a26af5445fcc34a7ed81caf7ac77a2a345a5",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "info() drops a row of H",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "100caf3aaeceb14463509c46a63b3d022d7bcf589fc6bb21c5bcb354e3cdfc50",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "info() gives the syndrome of the zero vector",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "030b3456100c2ef590498d5c92ff338adf8a089b218f850431e2c43902595a96",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "a hint repeats the same position",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "16eac385c2f5f41c14b2ea89d625119a7a65b20f0414f79432223c6b4f15199c",
+      "failedTest": "pins the sizes, the hint budget and what info() discloses"
+    },
+    {
+      "name": "the support is read wrongly",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "b3255a7fabb17b0ec0e695d2f32f1d1d4d46852674255aee9151141c7b9ff7d2",
+      "failedTest": "reproduces the numpy fixture and the Hamming [7,4] answers with the lab’s functions"
+    },
+    {
+      "name": "every game draws the same H",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "e12f67c38ce3cd05113095ddf955b3b3c5727df1873d740b0312253749e0b868",
+      "failedTest": "makes a new instance and a new hint order for every game"
+    },
+    {
+      "name": "one random bit fills eight positions of H",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "baca6b73b11ccacc69ebc3abb5aa569c5a9d5b11e911357de4b5bdef0c64ff1f",
+      "failedTest": "makes a new instance and a new hint order for every game"
+    },
+    {
+      "name": "the planted error is always the same positions",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "92cf840319d098e243af0c229e0f663b1dee56533a36704d42960bcced0d7687",
+      "failedTest": "makes a new instance and a new hint order for every game"
+    },
+    {
+      "name": "hints come in increasing order",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "0db6cd9e93a9596cc0a628eb8d39f375b4bf0e8ae563f41dbd1c86940c7713fc",
+      "failedTest": "makes a new instance and a new hint order for every game"
+    },
+    {
+      "name": "the syndrome is not checked",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "b59f836232cf9461b59ef94edca38248969348daa3672bd060f3f1d05e63226e",
+      "failedTest": "needs the syndrome and the weight bound, each on its own"
+    },
+    {
+      "name": "the weight is not checked",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "c7903e3f8e1dc1e9e90937d0b8140d0ec5211bd5139ed9f56bdaf8aa7406a232",
+      "failedTest": "needs the syndrome and the weight bound, each on its own"
+    },
+    {
+      "name": "weight exactly w is refused",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "294c70406a002a6c6ad6ed3b76100541fd7bbd129e1dc246b3fea4f721cd4999",
+      "failedTest": "needs the syndrome and the weight bound, each on its own"
+    },
+    {
+      "name": "the syndrome is dropped from the win",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "fd2c0a14fd68e2d235501b09b7b55ce2032ee3b53541a206f5206c6df089ccac",
+      "failedTest": "needs the syndrome and the weight bound, each on its own"
+    },
+    {
+      "name": "the weight is dropped from the win",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "b2bc63eddd59dc3a3c14f4df013c12fe9c1d2c3e3340dd23f9353231df2cb7ef",
+      "failedTest": "needs the syndrome and the weight bound, each on its own"
+    },
+    {
+      "name": "a lost game is reported as a win",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "342421392f229031af026e3ccc4afd860944e7b36ca16105815d2ef220e09a66",
+      "failedTest": "is won with hints and the lab’s Prange decoder, and lost by the same decoder without hints"
+    },
+    {
+      "name": "the differing bits are counted wrongly",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "cc569693c9a6777fcabb733e0fbc27eda50063b2c6fdf387f7e6b05d0fdd6476",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "every winning vector is called the planted one",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "42744b44d498140f17836c73ade424cbfcef00a3062c6c7547eb6c1dabb9ea7e",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the win title states the budget, not the hints used",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "799a1f74a4f09bca635604a91ef48f3cd67a46a7de6c26c847873f4df4b983df",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a loss states the budget, not the hints used",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "f0ed204d638d6977a92e8e48adc19a092b4a6fd7d322010d12fa02b79d685122",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the weight limit is stated wrongly",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "93276e36ea5c40fde5719148d00548ff0f23dbb6176f4adef12b4849082f053f",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "bytes are accepted as an answer",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "c47bf084c94d96aa54c17c6c2fbf969f8332740709030a8702151782db642193",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "a list is joined into text",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "808fa10e1412116ebf9fab1c0e603b729ff10416c98095632eaf5aab3d9d312f",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "a short answer is accepted",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "f76d49ce1846096124eb406ea06a892748d23222f6cede68b257ab47a4739078",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "other characters count as 0",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "a5b75d1b64c1728d07c8f4a2ba7b36999d1ada84f4ebd26b6767641a2bb87e95",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "the answer is read with the wrong length",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "5516e9fc89c87c71a274bcfdcf9afa6ad04d2d6d763ecae82198f027bb9cd629",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "4548e714d75949483683b878f81db32fd0d665ab1c2dc04c9bdf43bdd064af9b",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "hint() accepts an argument",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "343a29fda07da99a952575a59c6734bcb1f9c86fbbed6bca10e9c4b632728e4e",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "a call with nothing between the parentheses ([] on the wire) is refused",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "c9f7bf5cea41ba60e23f7e6fac1627582063785d9b6afd64f7a491fdd0dcfd14",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "a falsy argument such as 0 counts as no argument",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "500d9012f72e87d062ffda2622be0cfa43999aaaff09c7fbbf1f7fdf73349b6a",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "characters are counted in UTF-16 units, not as Python counts them",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "215375202339b1bd849422ca67b1dac9fd03778578b9e25abfec16af08b8d4fb",
+      "failedTest": "stops the game on a malformed answer, an argument, a 19th hint or a 5th info call"
+    },
+    {
+      "name": "the record states the budget as the hints used",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "f431732624a14a9de2e9ae8111f3de72ce8b5158c020bfda798c076604a35e5e",
+      "failedTest": "records the decision and the hints used after the game"
+    },
+    {
+      "name": "the record states the wrong weight",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "8d32632d59c2ed18fb94d4c908c1ba2680576c5a0a261ce1118bee8facadede1",
+      "failedTest": "records the decision and the hints used after the game"
+    },
+    {
+      "name": "the record leaves out the planted positions",
+      "file": "src/challenge/syndrome-decoding.ts",
+      "artifactSha256": "6e22088629243ae08737b6312a60adf17df8aafa82989020ecaaa5339e96b2a0",
+      "failedTest": "records the decision and the hints used after the game"
+    }
+  ],
+  "allKilled": true
+}

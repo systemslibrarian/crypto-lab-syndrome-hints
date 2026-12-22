@@ -183,24 +183,40 @@
           </p>
         </aside>
       </header>
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
       <!-- Interactive sections are rendered here by src/main.ts -->
       <div id="content"></div>
-
-      <footer class="scripture-footer" role="contentinfo">
-        <p>
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/">crypto-lab-syndrome-drain</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">crypto-lab-mceliece-gate</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/">crypto-lab-hqc-vault</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-lwe-hints/">crypto-lab-lwe-hints</a>
-        </p>
-        <p class="verse">
-          So whether you eat or drink or whatever you do, do it all for the glory
-          of God. — 1 Corinthians 10:31
-        </p>
-      </footer>
     </main>
+
+    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+    <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>Papers behind the hint model and the information-set decoding used in this lab.</p>
+    <ul>
+      <li data-paper-id="CL9682"><strong>Information-set decoding with hints.</strong> A.-L. Horlemann, S. Puchinger, J. Renner, T. Schamberger, A. Wachter-Zeh. Information-Set Decoding with Hints. Code-Based Cryptography (CBCrypto 2021), Lecture Notes in Computer Science, pp. 60–83, Springer, 2022. <a href="https://doi.org/10.1007/978-3-030-98365-9_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-98365-9_4</a>. The lab’s source for hints that reveal error positions, the hint model of the slider and of the Challenge.</li>
+      <li data-paper-id="CL17265"><strong>Information-set decoding against McEliece.</strong> P. J. Lee, E. F. Brickell. An Observation on the Security of McEliece’s Public-Key Cryptosystem. Advances in Cryptology — EUROCRYPT ’88, Lecture Notes in Computer Science, pp. 275–280, Springer, 1988. <a href="https://doi.org/10.1007/3-540-45961-8_25" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45961-8_25</a>. Its abstract describes picking positions at random in the hope that none is in error, and a generalised version that lowers the work: the guess that Prange’s solver and the Challenge repeat.</li>
+      <li data-paper-id="CL9723"><strong>A later refinement: BJMM.</strong> A. Becker, A. Joux, A. May, A. Meurer. Decoding Random Binary Linear Codes in 2^(n/20): How 1 + 1 = 0 Improves Information Set Decoding. Advances in Cryptology — EUROCRYPT 2012, Lecture Notes in Computer Science, pp. 520–536, Springer, 2012. <a href="https://doi.org/10.1007/978-3-642-29011-4_31" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-29011-4_31</a>. The BJMM refinement of information-set decoding, which the page names but does not implement.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+    <footer class="scripture-footer" role="contentinfo">
+      <p>
+        Related demos:
+        <a href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/">crypto-lab-syndrome-drain</a> ·
+        <a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">crypto-lab-mceliece-gate</a> ·
+        <a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/">crypto-lab-hqc-vault</a> ·
+        <a href="https://systemslibrarian.github.io/crypto-lab-lwe-hints/">crypto-lab-lwe-hints</a>
+      </p>
+      <p class="verse">
+        So whether you eat or drink or whatever you do, do it all for the glory
+        of God. — 1 Corinthians 10:31
+      </p>
+    </footer>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

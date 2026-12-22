@@ -928,3 +928,107 @@ summary {
 #app .mono {
   overflow-wrap: anywhere;
 }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+/* The callout sits in the hero's column, directly after the hero. */
+.challenge-callout {
+  margin: -0.5rem 0 1.25rem;
+  background: color-mix(in oklab, var(--accent) 7%, var(--panel));
+}
+.challenge-callout a {
+  font-weight: 700;
+}
+/* The panel, Further reading and the footer stand after <main>, so they take the
+   same column as the cards inside #app. */
+#challenge,
+#further-reading,
+body > .scripture-footer {
+  box-sizing: border-box;
+  width: calc(min(60rem, 100%) - 2 * clamp(1rem, 4vw, 2rem));
+  margin-left: auto;
+  margin-right: auto;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-strong);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--panel-2);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel-2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--text-muted);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--panel-2);
+  --student-ok: var(--ok-text);
+  --student-ok-bg: color-mix(in oklab, var(--ok) 12%, var(--panel));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn-text);
+  --student-warning-bg: color-mix(in oklab, var(--warn) 12%, var(--panel));
+  --student-alarm: var(--alarm-text);
+  --student-alarm-bg: color-mix(in oklab, var(--alarm) 12%, var(--panel));
+  --student-alarm-ink: var(--text);
+  --student-display: var(--sans);
+  --student-mono: var(--mono);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--border));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  /* Clears the sticky Crypto Lab bar when a link scrolls the panel into view. */
+  scroll-margin-top: 5rem;
+}
+/* Many code fonts draw "->" and "==" as one sign. A beginner has to type both characters. */
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) {
+  font-variant-ligatures: none;
+}
+#challenge pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.2;
+}
+#further-reading p { margin: 0 0 0.75rem; color: var(--text-dim); }
+#further-reading ul { margin: 0; padding-left: 1.25rem; list-style: disc; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 2px; }
+
+/* The footer moved out of <main> so that Further reading can stand between
+   <main> and the footer. These rules keep the look it had inside #app. */
+body > .scripture-footer {
+  margin-top: 2.5rem;
+  margin-bottom: 0;
+  padding-bottom: 3rem;
+}
+.scripture-footer p,
+.scripture-footer .verse {
+  margin: 0 0 0.75rem;
+}
+.scripture-footer a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
