@@ -178,7 +178,8 @@ page, in a worker, against fresh games. Level **Advanced**, kind **Recover**.
   `syndrome-hints-python-kit.zip`) plays the same game with the standard library
   only: `python3 run_game.py starters/decode_with_hints.py`. It has the starter,
   the worked solution, an independent `oracle.py`, a fixture computed with numpy
-  and exact binomials, and its own tests.
+  and exact binomials, and its own tests. Run only your own or trusted Python files.
+  The native kit runs them with your local account’s permissions.
 - The game lives in `src/challenge/syndrome-decoding.ts`, its tests in
   `src/challenge/syndrome-decoding.test.ts`, the panel in
   `src/student-challenge.ts`, and the browser tests in `e2e/challenge.spec.ts`.
