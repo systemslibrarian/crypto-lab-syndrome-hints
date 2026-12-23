@@ -16,11 +16,35 @@
     "note": "Its abstract describes picking positions at random in the hope that none is in error, and a generalised version that lowers the work: the guess that Prange’s solver and the Challenge repeat."
   },
   {
+    "label": "Improving Stern’s attack on McEliece",
+    "citation": "D. J. Bernstein, T. Lange, C. Peters. Attacking and Defending the McEliece Cryptosystem. Post-Quantum Cryptography (PQCrypto 2008), Lecture Notes in Computer Science, pp. 31–46, Springer, 2008.",
+    "doi": "10.1007/978-3-540-88403-3_3",
+    "catalogId": "EP2008-0318",
+    "checkedUtc": "2026-12-23",
+    "note": "Presents several improvements to Stern’s attack, the collision search of the lab’s second solver, and shows that McEliece with its originally proposed parameters can be broken that way; it then proposes new parameters."
+  },
+  {
     "label": "A later refinement: BJMM",
     "citation": "A. Becker, A. Joux, A. May, A. Meurer. Decoding Random Binary Linear Codes in 2^(n/20): How 1 + 1 = 0 Improves Information Set Decoding. Advances in Cryptology — EUROCRYPT 2012, Lecture Notes in Computer Science, pp. 520–536, Springer, 2012.",
     "doi": "10.1007/978-3-642-29011-4_31",
     "catalogId": "CL9723",
     "checkedUtc": "2026-12-22",
     "note": "The BJMM refinement of information-set decoding, which the page names but does not implement."
+  },
+  {
+    "label": "Template attack that leaks block weights",
+    "citation": "S. Bitzer, J. Delvaux, E. Kirshanova, S. Maaßen, A. May, A. Wachter-Zeh. How to Lose Some Weight: A Practical Template Syndrome Decoding Attack. Designs, Codes and Cryptography 93(7), pp. 2503–2519, 2025.",
+    "doi": "10.1007/s10623-025-01603-1",
+    "catalogId": "CL3547",
+    "checkedUtc": "2026-12-23",
+    "note": "A template attack, run with ChipWhisperer equipment on Classic McEliece on an ARM Cortex-M4, reads the Hamming weights of 32-bit blocks of the secret error vector and uses them to speed up information-set decoding: the block-weight leak that the approximate-hints panel models."
+  },
+  {
+    "label": "Laser fault attack on the syndrome",
+    "citation": "P.-L. Cayrel, B. Colombier, V.-F. Drăgoi, A. Menu, L. Bossuet. Message-Recovery Laser Fault Injection Attack on the Classic McEliece Cryptosystem. Advances in Cryptology — EUROCRYPT 2021, Lecture Notes in Computer Science, pp. 438–467, Springer, 2021.",
+    "doi": "10.1007/978-3-030-77886-6_15",
+    "catalogId": "EP2020-0900",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers the message of a Classic McEliece ciphertext with laser fault injection that leaves a faulty syndrome: the fault channel that the lab cites as related work but does not simulate."
   }
 ]

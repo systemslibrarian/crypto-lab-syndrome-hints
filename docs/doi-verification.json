@@ -1,6 +1,6 @@
 {
-  "checkedUtc": "2026-12-22T14:43:46+00:00",
-  "scope": "Bibliographic DOI, author, year and page checks for the Further reading list, through the OpenAlex works API. The full texts were not opened. The ePrint abstract pages of 2021/279 and 2012/026 were opened. No change to cryptographic code, test vectors or existing research claims.",
+  "checkedUtc": "2026-12-23T11:25:04+00:00",
+  "scope": "Bibliographic DOI, author, year and page checks for the Further reading list, through the OpenAlex works API. The full texts were not opened. The ePrint abstract pages of 2021/279 and 2012/026 were opened. No change to cryptographic code, test vectors or existing research claims. On 2026-12-23 three entries were added and checked through the OpenAlex works API alone; no ePrint, publisher or full-text page was opened for them.",
   "records": [
     {
       "catalogId": "CL9682",
@@ -54,6 +54,68 @@
       "pages": "520–536",
       "openalexSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-29011-4_31",
       "note": "The ePrint abstract page https://eprint.iacr.org/2012/026 was opened: same title and authors; it says this is the full version of the EUROCRYPT 2012 paper and proposes an information set decoding algorithm with running time 2^(0.0494n). The PDF itself returned a challenge page."
+    },
+    {
+      "catalogId": "EP2008-0318",
+      "doi": "10.1007/978-3-540-88403-3_3",
+      "openalexId": "https://openalex.org/W2149636648",
+      "openalexDoi": "https://doi.org/10.1007/978-3-540-88403-3_3",
+      "title": "Attacking and Defending the McEliece Cryptosystem",
+      "authors": [
+        "Daniel J. Bernstein",
+        "Tanja Lange",
+        "Christiane Peters"
+      ],
+      "year": "2008",
+      "source": "Lecture notes in computer science",
+      "pages": "31–46",
+      "openalexSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-88403-3_3",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-88403-3_3",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex has no abstract on the DOI record. The note follows the abstract of the OpenAlex record of the IACR ePrint version (https://openalex.org/W2949842450; same title, authors and year): several improvements to Stern’s attack, the originally proposed parameters broken in 1400 days on one Core 2 Quad CPU or 7 days on 200 CPUs, and new parameters."
+    },
+    {
+      "catalogId": "CL3547",
+      "doi": "10.1007/s10623-025-01603-1",
+      "openalexId": "https://openalex.org/W4408174001",
+      "openalexDoi": "https://doi.org/10.1007/s10623-025-01603-1",
+      "title": "How to lose some weight: a practical template syndrome decoding attack",
+      "authors": [
+        "Sebastian Bitzer",
+        "Jeroen Delvaux",
+        "Elena Kirshanova",
+        "Sebastian Maaßen",
+        "Alexander May",
+        "Antonia Wachter-Zeh"
+      ],
+      "year": "2025",
+      "source": "Designs, Codes and Cryptography",
+      "pages": "2503–2519",
+      "openalexSource": "https://api.openalex.org/works/doi:10.1007/s10623-025-01603-1",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s10623-025-01603-1",
+      "checkedUtc": "2026-12-23",
+      "note": "The OpenAlex abstract describes a template attack with ChipWhisperer equipment on Classic McEliece on an ARM Cortex-M4 that classifies the Hamming weights of consecutive 32-bit blocks of the error vector and uses them to speed up information-set decoding. Catalog title punctuation differs (hyphen for colon); same title words, year and first author."
+    },
+    {
+      "catalogId": "EP2020-0900",
+      "doi": "10.1007/978-3-030-77886-6_15",
+      "openalexId": "https://openalex.org/W3168480899",
+      "openalexDoi": "https://doi.org/10.1007/978-3-030-77886-6_15",
+      "title": "Message-Recovery Laser Fault Injection Attack on the Classic McEliece Cryptosystem",
+      "authors": [
+        "Pierre-Louis Cayrel",
+        "Brice Colombier",
+        "Vlad Drăgoi",
+        "Alexandre Menu",
+        "Lilian Bossuet"
+      ],
+      "year": "2021",
+      "source": "Lecture notes in computer science",
+      "pages": "438–467",
+      "openalexSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-77886-6_15",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-77886-6_15",
+      "checkedUtc": "2026-12-23",
+      "note": "OpenAlex has no abstract for this paper. The catalog year 2020 is that of ePrint 2020/900; OpenAlex gives 2021, and the catalog venue is EUROCRYPT 2021. The note uses only the title and the abstract of the later paper by the same group (Colombier, Drăgoi, Cayrel, Grosso, IEEE TIFS 2022, doi:10.1109/tifs.2022.3198277, read through OpenAlex), which describes it as a laser fault injection attack leading to message recovery that tolerates no error in the faulty syndrome."
     }
   ]
 }

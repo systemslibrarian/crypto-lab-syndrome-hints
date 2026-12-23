@@ -243,13 +243,6 @@ npm run test:challenge-mutations  # every deliberate mistake in the Challenge ga
 
 The Python kit runs on its own too: `cd python && python3 run_game.py starters/decode_with_hints.py`.
 
-## Related Demos
-
-- [crypto-lab-syndrome-drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/) — multi-instance (DOOM) degradation of code-based KEMs
-- [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) — Classic McEliece up close
-- [crypto-lab-hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) — HQC's quasi-cyclic structure
-- [crypto-lab-lwe-hints](https://systemslibrarian.github.io/crypto-lab-lwe-hints/) — the lattice analogue: LWE with hints
-
 ## Build & Verify
 
 - **Unit tests:** 72 Vitest tests, run in CI before every deploy: 63 across
@@ -306,13 +299,30 @@ backend, no network calls.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Information-set decoding with hints.** A.-L. Horlemann, S. Puchinger, J. Renner, T. Schamberger, A. Wachter-Zeh. Information-Set Decoding with Hints. Code-Based Cryptography (CBCrypto 2021), Lecture Notes in Computer Science, pp. 60–83, Springer, 2022. [doi:10.1007/978-3-030-98365-9_4](https://doi.org/10.1007/978-3-030-98365-9_4). The lab’s source for hints that reveal error positions, the hint model of the slider and of the Challenge.
 - **Information-set decoding against McEliece.** P. J. Lee, E. F. Brickell. An Observation on the Security of McEliece’s Public-Key Cryptosystem. Advances in Cryptology — EUROCRYPT ’88, Lecture Notes in Computer Science, pp. 275–280, Springer, 1988. [doi:10.1007/3-540-45961-8_25](https://doi.org/10.1007/3-540-45961-8_25). Its abstract describes picking positions at random in the hope that none is in error, and a generalised version that lowers the work: the guess that Prange’s solver and the Challenge repeat.
+- **Improving Stern’s attack on McEliece.** D. J. Bernstein, T. Lange, C. Peters. Attacking and Defending the McEliece Cryptosystem. Post-Quantum Cryptography (PQCrypto 2008), Lecture Notes in Computer Science, pp. 31–46, Springer, 2008. [doi:10.1007/978-3-540-88403-3_3](https://doi.org/10.1007/978-3-540-88403-3_3). Presents several improvements to Stern’s attack, the collision search of the lab’s second solver, and shows that McEliece with its originally proposed parameters can be broken that way; it then proposes new parameters.
 - **A later refinement: BJMM.** A. Becker, A. Joux, A. May, A. Meurer. Decoding Random Binary Linear Codes in 2^(n/20): How 1 + 1 = 0 Improves Information Set Decoding. Advances in Cryptology — EUROCRYPT 2012, Lecture Notes in Computer Science, pp. 520–536, Springer, 2012. [doi:10.1007/978-3-642-29011-4_31](https://doi.org/10.1007/978-3-642-29011-4_31). The BJMM refinement of information-set decoding, which the page names but does not implement.
+- **Template attack that leaks block weights.** S. Bitzer, J. Delvaux, E. Kirshanova, S. Maaßen, A. May, A. Wachter-Zeh. How to Lose Some Weight: A Practical Template Syndrome Decoding Attack. Designs, Codes and Cryptography 93(7), pp. 2503–2519, 2025. [doi:10.1007/s10623-025-01603-1](https://doi.org/10.1007/s10623-025-01603-1). A template attack, run with ChipWhisperer equipment on Classic McEliece on an ARM Cortex-M4, reads the Hamming weights of 32-bit blocks of the secret error vector and uses them to speed up information-set decoding: the block-weight leak that the approximate-hints panel models.
+- **Laser fault attack on the syndrome.** P.-L. Cayrel, B. Colombier, V.-F. Drăgoi, A. Menu, L. Bossuet. Message-Recovery Laser Fault Injection Attack on the Classic McEliece Cryptosystem. Advances in Cryptology — EUROCRYPT 2021, Lecture Notes in Computer Science, pp. 438–467, Springer, 2021. [doi:10.1007/978-3-030-77886-6_15](https://doi.org/10.1007/978-3-030-77886-6_15). Recovers the message of a Classic McEliece ciphertext with laser fault injection that leaves a faulty syndrome: the fault channel that the lab cites as related work but does not simulate.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records the bibliographic checks. The sources cited elsewhere in this README and on the page are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/)
+- [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
+- [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/)
+- [LWE Hints](https://systemslibrarian.github.io/crypto-lab-lwe-hints/)
+- [HQC Timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ---
 
