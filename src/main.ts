@@ -1,6 +1,7 @@
 import './styles.css';
 import { el, clear, $ } from './ui/dom';
 import { drawChart, type Series } from './ui/chart';
+import { trackExhibitStrip } from './ui/strip';
 import { bitstring, candidateReadout, fmtBits, bitsToWork } from './ui/format';
 import { matVec, weight, type Vec } from './sdp/gf2';
 import { makeInstance } from './sdp/instance';
@@ -1150,6 +1151,7 @@ function openChallenge(): void {
 }
 
 openChallenge();
+trackExhibitStrip();
 
 // Render the parity-check matrix as a compact table (inside a scroll region).
 function renderMatrix(inst: Instance): HTMLElement {
