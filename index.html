@@ -162,6 +162,9 @@
     else dedupeBanner();
   })();
 </script>
+    <!-- One content column: <main> (the hero, the exhibit strip and the exhibits), the Challenge, then
+         Further reading, Related demos and the verse, outside <main> and after it, with the same edges. -->
+    <div class="page-column">
     <main id="app">
       <header class="cl-hero">
         <div class="cl-hero-main">
@@ -184,6 +187,18 @@
         </aside>
       </header>
       <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Break it yourself</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Watch it collapse</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Inspect the instance</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Approximate hints (model)</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> McEliece vs HQC</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Reference</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+        </ol>
+      </nav>
 
       <!-- Interactive sections are rendered here by src/main.ts -->
       <div id="content"></div>
@@ -221,19 +236,10 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-    <footer class="scripture-footer" role="contentinfo">
-      <p>
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/">crypto-lab-syndrome-drain</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">crypto-lab-mceliece-gate</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/">crypto-lab-hqc-vault</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-lwe-hints/">crypto-lab-lwe-hints</a>
-      </p>
-      <p class="verse">
-        So whether you eat or drink or whatever you do, do it all for the glory
-        of God. — 1 Corinthians 10:31
-      </p>
+    <footer class="scripture-footer">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

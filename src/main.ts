@@ -283,7 +283,7 @@ function sectionPrimer(): HTMLElement {
 
   refresh();
 
-  return el('section', { class: 'card', 'aria-labelledby': 'primer-h' }, [
+  return el('section', { class: 'card', id: 'exhibit-3', 'aria-labelledby': 'primer-h' }, [
     el('p', { class: 'eyebrow' }, [el('span', { class: 'step-num' }, ['3']), 'Inspect the instance']),
     el('h2', { id: 'primer-h' }, ['The syndrome-decoding instance, for real']),
     el('p', { class: 'lede' }, [
@@ -616,7 +616,7 @@ function sectionAttack(): HTMLElement {
     ]),
   ]);
 
-  return el('section', { class: 'card card-primary', 'aria-labelledby': 'attack-h' }, [
+  return el('section', { class: 'card card-primary', id: 'exhibit-1', 'aria-labelledby': 'attack-h' }, [
     el('p', { class: 'eyebrow' }, [el('span', { class: 'step-num' }, ['1']), 'Break it yourself']),
     el('h2', { id: 'attack-h' }, ['Pick an algorithm, feed it hints, run it for real']),
     el('p', { class: 'lede' }, [
@@ -777,7 +777,7 @@ function sectionCurve(): HTMLElement {
     ),
   ]);
 
-  return el('section', { class: 'card', 'aria-labelledby': 'curve-h' }, [
+  return el('section', { class: 'card', id: 'exhibit-2', 'aria-labelledby': 'curve-h' }, [
     el('p', { class: 'eyebrow' }, [el('span', { class: 'step-num' }, ['2']), 'Watch it collapse']),
     el('h2', { id: 'curve-h' }, ['Two axes at once: the algorithm and the hints']),
     el('p', { class: 'lede' }, [
@@ -859,7 +859,7 @@ function sectionApprox(): HTMLElement {
   noise.addEventListener('input', refresh);
   refresh();
 
-  return el('section', { class: 'card', 'aria-labelledby': 'approx-h' }, [
+  return el('section', { class: 'card', id: 'exhibit-4', 'aria-labelledby': 'approx-h' }, [
     el('p', { class: 'eyebrow' }, [el('span', { class: 'tag tag-model' }, ['Model']), 'The other kind of hint']),
     el('h2', { id: 'approx-h' }, ['Approximate hints: soft, noisy side-channel leakage']),
     el('p', { class: 'lede' }, [
@@ -935,8 +935,8 @@ function sectionCompare(): HTMLElement {
     );
   }
 
-  return el('section', { class: 'card', 'aria-labelledby': 'compare-h' }, [
-    el('p', { class: 'eyebrow' }, [el('span', { class: 'step-num' }, ['4']), 'How error weight drives hint-fragility']),
+  return el('section', { class: 'card', id: 'exhibit-5', 'aria-labelledby': 'compare-h' }, [
+    el('p', { class: 'eyebrow' }, [el('span', { class: 'step-num' }, ['5']), 'How error weight drives hint-fragility']),
     el('h2', { id: 'compare-h' }, ['The error-weight mechanism, on two toys']),
     el('p', { class: 'lede' }, [
       'The mechanism, stated exactly as the model implements it: ',
@@ -965,7 +965,7 @@ function sectionCompare(): HTMLElement {
 
 function sectionReference(): HTMLElement {
   const noHintExp = searchExponentBits({ n: MAIN.n, r: MAIN.r, w: MAIN.w });
-  return el('section', { class: 'card', 'aria-labelledby': 'ref-h' }, [
+  return el('section', { class: 'card', id: 'exhibit-6', 'aria-labelledby': 'ref-h' }, [
     el('p', { class: 'eyebrow' }, [el('span', { class: 'tag' }, ['Reference']), 'Verify it yourself']),
     el('h2', { id: 'ref-h' }, ['Parameters, formula & sources']),
     el(
