@@ -10,7 +10,10 @@ export function trackExhibitStrip(): void {
     frame = 0;
     let current = -1;
     targets.forEach((target, index) => {
-      if (target && target.getBoundingClientRect().top <= 96) current = index;
+      if (!target) return;
+      const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      // Match where the link leaves the heading, even when text is enlarged.
+      if (target.getBoundingClientRect().top <= Math.max(96, margin + 1)) current = index;
     });
     links.forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'true');
