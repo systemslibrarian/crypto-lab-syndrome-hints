@@ -277,7 +277,7 @@ The Python kit runs on its own too: `cd python && python3 run_game.py starters/d
   the run table, the attacker/planted views,
   all details, and the Challenge after a finished batch and after an error) first.
   The GitHub Pages deploy is blocked on any violation.
-- **Challenge:** `npm test` also runs the 11 tests of the Python kit
+- **Challenge:** `npm test` also runs the 18 tests of the Python kit
   (`python/tests/test_kit.py`), which reproduce the numpy fixture and check every
   rule of the kit's own game. `e2e/challenge.spec.ts` (14 browser tests, part of
   `npm run test:a11y`) runs the starter, the worked solution and the control in

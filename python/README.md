@@ -50,6 +50,10 @@ A Python number can hold a whole row of H: bit j of the number is column j, and 
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 ## A number to work out first
 
 After h hints, n − h positions and w − h error positions remain unknown. One guess of
@@ -64,12 +68,10 @@ how many guesses it needed, and compare.
 - `solutions/`: one worked answer. Try it yourself first.
 - `oracle.py`: the game: the random instance, the hints and the two checks.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions. You do not need to read them.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.
-
-The page in the browser stops a program after 4 seconds per game. This kit has no time limit,
-so time your program if you want to know whether it would also win on the page.
 
 These are small teaching instances. Real code-based schemes such as Classic McEliece and HQC use
 far longer codes, and this game says nothing about their security.
